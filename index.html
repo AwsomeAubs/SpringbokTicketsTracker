@@ -11,8 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{background:#0d1117;font-family:'DM Sans',sans-serif;color:#e6edf3}
-    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#0d1117}
+    body{background:#08111a;font-family:'DM Sans',sans-serif;color:#e6edf3;position:relative}
+    body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 52% at 8% 10%,rgba(0,132,61,0.22) 0%,transparent 62%),radial-gradient(ellipse 55% 48% at 92% 88%,rgba(255,182,18,0.14) 0%,transparent 60%),radial-gradient(ellipse 40% 34% at 74% 14%,rgba(29,111,164,0.15) 0%,transparent 54%),radial-gradient(ellipse 34% 30% at 26% 84%,rgba(249,115,22,0.09) 0%,transparent 52%);pointer-events:none;z-index:0}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#08111a}
     ::-webkit-scrollbar-thumb{background:#30363d;border-radius:3px}
     input[type=number]::-webkit-inner-spin-button{opacity:0.4}
     input,button,select{font-family:'DM Sans',sans-serif}
@@ -23,6 +24,8 @@
   <script type="text/babel" data-presets="react">
     const {useState,useEffect,useRef}=React;
 const GRN='#00843D',GOLD='#FFB612',BG='#0d1117',CARD='#161b22',CARD2='#1f2430',BORDER='#30363d',TEXT='#e6edf3',DIM='#8b949e',ORANGE='#f97316';
+const FROST={background:'rgba(22,27,34,0.60)',backdropFilter:'blur(14px)',WebkitBackdropFilter:'blur(14px)',boxShadow:'0 4px 24px rgba(0,0,0,0.28),inset 0 1px 0 rgba(255,255,255,0.055)'};
+const FROST_BORDER='rgba(255,255,255,0.085)';
 const GIST_ID='0728ec44e778fb3d45cfdeb496692b7b';
 const GIST_FILE='springbok-data.json';
 const LS_TOKEN='hsa-gh-token';
@@ -89,7 +92,7 @@ function AllocModal({target,onSave,onClose}){
   const title=cat?`${cat.icon}  ${cat.label}`:target?.customCatId?`✏️  ${target.label||'Custom Category'}`:target?.viewingId?'📺  Allocate to Dealership':'⭐  Allocate Invitation';
   return(
     <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.8)',display:'flex',alignItems:'center',justifyContent:'center',zIndex:200}}>
-      <div style={{background:CARD,border:`1px solid ${BORDER}`,borderRadius:16,padding:28,width:440,maxWidth:'94vw'}}>
+      <div style={{...FROST,background:'rgba(16,21,30,0.90)',border:'1px solid rgba(255,255,255,0.12)',borderRadius:16,padding:28,width:440,maxWidth:'94vw'}}>
         <div style={{fontFamily:"'Barlow Condensed'",fontSize:22,fontWeight:800,letterSpacing:1,marginBottom:20,color:accent}}>{title}</div>
         {[{label:'Manager / Recipient',key:'manager',placeholder:'e.g. Samantha Bret',type:'text'},{label:'Department / Purpose',key:'dept',placeholder:'e.g. Fleet',type:'text'},{label:'Quantity',key:'qty',placeholder:'0',type:'number'},{label:'Notes (optional)',key:'notes',placeholder:'Any extra detail...',type:'text'}].map(f=>(
           <div key={f.key} style={{marginBottom:14}}>
@@ -148,7 +151,7 @@ function CatSection({cat,data,gameId,onSetTotal,onAdd,onToggleConfirm,onDeleteAl
   const total=parseInt(data.total)||0,allocated=getAlloc(data),unassigned=total-allocated;
   const pct=total>0?Math.min(100,(allocated/total)*100):0;
   return(
-    <div style={{background:BG,border:`1px solid ${unassigned>0&&total>0?cat.color+'44':BORDER}`,borderRadius:10,padding:'12px 14px'}}>
+    <div style={{background:'rgba(8,17,26,0.55)',backdropFilter:'blur(10px)',WebkitBackdropFilter:'blur(10px)',border:`1px solid ${unassigned>0&&total>0?cat.color+'55':FROST_BORDER}`,borderRadius:10,padding:'12px 14px',boxShadow:'inset 0 1px 0 rgba(255,255,255,0.04)'}}>
       <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:10}}>
         <div style={{display:'flex',alignItems:'center',gap:6,flex:1}}>
           <span style={{fontSize:13}}>{cat.icon}</span>
@@ -206,7 +209,7 @@ function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDel
   const ts=getTypeStyle(game.type);
   const borderColor=isComplete?'#22c55e':urgent?'#ef4444':isRGR?ORANGE:past?'#21262d':BORDER;
   return(
-    <div style={{background:isRGR?'#1c1409':CARD,border:`2px solid ${borderColor}`,borderRadius:12,overflow:'hidden',opacity:isComplete?0.7:past?0.6:1,boxShadow:isRGR&&!past?`0 0 18px ${ORANGE}33`:'none',position:'relative'}}>
+    <div style={{...FROST,background:isRGR?'rgba(28,20,9,0.68)':'rgba(22,27,34,0.60)',border:`2px solid ${borderColor}`,borderRadius:12,overflow:'hidden',opacity:isComplete?0.7:past?0.6:1,boxShadow:isRGR&&!past?`0 0 22px ${ORANGE}44,0 4px 24px rgba(0,0,0,0.3)`:'0 4px 24px rgba(0,0,0,0.25)',position:'relative'}}>
       {/* Completed overlay */}
       {isComplete&&(
         <div style={{position:'absolute',inset:0,zIndex:5,pointerEvents:'none',display:'flex',alignItems:'center',justifyContent:'center'}}>
@@ -299,7 +302,7 @@ function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDel
             ))}
             {/* Hidden cats - restore button */}
             {CATS.filter(c=>(game.catMeta||{})[c.id]?.hidden).map(cat=>(
-              <div key={cat.id} style={{background:BG,border:`1px dashed ${BORDER}`,borderRadius:10,padding:'12px 14px',display:'flex',alignItems:'center',gap:8,opacity:0.5}}>
+              <div key={cat.id} style={{background:'rgba(8,17,26,0.40)',border:'1px dashed rgba(255,255,255,0.09)',borderRadius:10,padding:'12px 14px',display:'flex',alignItems:'center',gap:8,opacity:0.5}}>
                 <span style={{fontSize:13,color:DIM}}>{cat.icon} {(game.catMeta||{})[cat.id]?.label||cat.label} (hidden)</span>
                 <button onClick={()=>onUpdateCatMeta(game.id,cat.id,'hidden',false)} style={{marginLeft:'auto',background:GRN+'22',color:GRN,fontSize:11,padding:'3px 10px',borderRadius:15,border:`1px solid ${GRN}44`,cursor:'pointer'}}>Restore</button>
               </div>
@@ -308,7 +311,7 @@ function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDel
           <div style={{marginTop:10,display:'flex',justifyContent:'flex-start'}}>
             <button onClick={()=>onAddCustomCat(game.id)} style={{background:GOLD+'22',color:GOLD,fontSize:12,fontWeight:700,padding:'6px 14px',borderRadius:20,border:`1px solid ${GOLD}44`,cursor:'pointer'}}>+ Add Custom Category</button>
           </div>
-          <div style={{marginTop:14,background:BG,borderRadius:10,padding:'12px 16px',border:`1px solid ${BORDER}`}}>
+          <div style={{marginTop:14,background:'rgba(8,17,26,0.50)',backdropFilter:'blur(10px)',WebkitBackdropFilter:'blur(10px)',borderRadius:10,padding:'12px 16px',border:`1px solid ${FROST_BORDER}`,boxShadow:'inset 0 1px 0 rgba(255,255,255,0.04)'}}>
             <div style={{fontSize:12,color:DIM,marginBottom:8,textTransform:'uppercase',letterSpacing:0.8,fontWeight:700}}>Allocation Summary</div>
             <div style={{display:'flex',flexWrap:'wrap',gap:10}}>
               {CATS.map(cat=>{
@@ -345,7 +348,7 @@ function CustomCatSection({cc,onRename,onDelete,onUpdateTotal,onAddAlloc,onToggl
   const unassigned=total-allocated;
   const pct=total>0?Math.min(100,(allocated/total)*100):0;
   return(
-    <div style={{background:BG,border:`1px solid ${unassigned>0&&total>0?color+'44':BORDER}`,borderRadius:10,padding:'12px 14px'}}>
+    <div style={{background:'rgba(8,17,26,0.55)',backdropFilter:'blur(10px)',WebkitBackdropFilter:'blur(10px)',border:`1px solid ${unassigned>0&&total>0?color+'55':FROST_BORDER}`,borderRadius:10,padding:'12px 14px',boxShadow:'inset 0 1px 0 rgba(255,255,255,0.04)'}}>
       {/* Header row - identical to standard CatSection */}
       <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:10}}>
         <EditField value={cc.label} onSave={onRename}
@@ -390,7 +393,7 @@ function EventCard({event,expanded,onToggle,onUpdateTotal,onAdd,onToggleConfirm,
   const emoji=event.type?.toLowerCase().includes('golf')?'⛳':event.type?.toLowerCase().includes('rugby')?'🌍':'⭐';
   const ts=getTypeStyle(event.type);
   return(
-    <div style={{background:CARD,border:`1px solid ${urgent?'#ef4444':past?'#21262d':BORDER}`,borderRadius:12,overflow:'hidden',opacity:past?0.6:1}}>
+    <div style={{...FROST,border:`1px solid ${urgent?'#ef4444':past?'rgba(33,38,45,0.5)':FROST_BORDER}`,borderRadius:12,overflow:'hidden',opacity:past?0.6:1}}>
       <div onClick={onToggle} style={{display:'flex',alignItems:'center',padding:'14px 20px',cursor:'pointer',gap:12}}>
         <span style={{fontSize:26}}>{emoji}</span>
         <div style={{flex:1,minWidth:0}}>
@@ -469,7 +472,7 @@ function InlineForm({fields,onSave,onCancel,title,accent}){
   const [form,setForm]=useState(Object.fromEntries(fields.map(f=>[f.key,f.default||''])));
   const ac=accent||GRN;
   return(
-    <div style={{background:CARD2,border:`1px solid ${BORDER}`,borderRadius:12,padding:20,marginBottom:16}}>
+    <div style={{...FROST,border:`1px solid ${FROST_BORDER}`,borderRadius:12,padding:20,marginBottom:16}}>
       <div style={{fontFamily:"'Barlow Condensed'",fontSize:17,fontWeight:700,marginBottom:14,letterSpacing:0.5,color:ac}}>{title}</div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))',gap:10}}>
         {fields.map(f=>(
@@ -640,11 +643,11 @@ function App(){
   const upcoming=sortedGames.filter(g=>daysUntil(g.date)>=0).length;
 
   return(
-    <div style={{fontFamily:"'DM Sans',sans-serif",background:BG,minHeight:'100vh',color:TEXT}}>
+    <div style={{fontFamily:"'DM Sans',sans-serif",background:'transparent',minHeight:'100vh',color:TEXT,position:'relative',zIndex:1}}>
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600&display=swap');*{box-sizing:border-box;margin:0;padding:0}::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:#30363d;border-radius:3px}input,button,select{font-family:'DM Sans',sans-serif}`}</style>
 
       {showTokenSetup&&<div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.85)',zIndex:999,display:'flex',alignItems:'center',justifyContent:'center'}}>
-        <div style={{background:CARD,border:`1px solid ${BORDER}`,borderRadius:14,padding:32,maxWidth:460,width:'90%'}}>
+        <div style={{...FROST,background:'rgba(16,21,30,0.92)',border:'1px solid rgba(255,255,255,0.12)',borderRadius:14,padding:32,maxWidth:460,width:'90%'}}>
           <div style={{fontSize:22,fontWeight:800,marginBottom:8}}>🔑 GitHub Token Setup</div>
           <div style={{fontSize:14,color:DIM,marginBottom:20,lineHeight:1.6}}>
             Enter your GitHub Personal Access Token (PAT) to enable cross-browser sync. This is stored only in this browser — never in the code.
@@ -665,7 +668,7 @@ function App(){
         </div>
       </div>}
 
-      <header style={{background:CARD,borderBottom:`1px solid ${BORDER}`,padding:'0 24px',position:'sticky',top:0,zIndex:20}}>
+      <header style={{background:'rgba(10,16,26,0.82)',backdropFilter:'blur(22px)',WebkitBackdropFilter:'blur(22px)',borderBottom:'1px solid rgba(255,255,255,0.07)',boxShadow:'0 1px 0 rgba(255,255,255,0.04),0 4px 24px rgba(0,0,0,0.35)',padding:'0 24px',position:'sticky',top:0,zIndex:20}}>
         <div style={{maxWidth:1100,margin:'0 auto',display:'flex',alignItems:'center',justifyContent:'space-between',height:62}}>
           <div style={{display:'flex',alignItems:'center',gap:12}}>
             <div style={{width:38,height:38,background:`linear-gradient(135deg,${GRN},#005a27)`,borderRadius:9,display:'flex',alignItems:'center',justifyContent:'center',fontSize:22}}>🏉</div>
@@ -686,7 +689,7 @@ function App(){
       <div style={{maxWidth:1100,margin:'0 auto',padding:'24px 24px 60px'}}>
         <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:14,marginBottom:28}}>
           {[{label:'Total Tickets',val:totalTix,color:TEXT},{label:'Assigned',val:totalAlloc,color:'#22c55e'},{label:'Unassigned',val:totalTix-totalAlloc,color:totalTix-totalAlloc>0?'#f59e0b':'#22c55e'},{label:'Upcoming Games',val:upcoming,color:GOLD}].map(s=>(
-            <div key={s.label} style={{background:CARD,border:`1px solid ${BORDER}`,borderRadius:12,padding:'16px 20px'}}>
+            <div key={s.label} style={{...FROST,border:`1px solid ${FROST_BORDER}`,borderRadius:12,padding:'16px 20px'}}>
               <div style={{fontFamily:"'Barlow Condensed'",fontSize:38,fontWeight:900,color:s.color,lineHeight:1}}>{s.val}</div>
               <div style={{fontSize:13,color:DIM,marginTop:4,textTransform:'uppercase',letterSpacing:0.6}}>{s.label}</div>
             </div>
@@ -756,7 +759,7 @@ function App(){
 
         {tab==='viewing'&&(
           <div>
-            <div style={{background:'#1a1d27',border:`1px solid ${BORDER}`,borderRadius:10,padding:'14px 18px',marginBottom:16,fontSize:14,color:DIM,display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:10}}>
+            <div style={{...FROST,background:'rgba(26,29,39,0.62)',border:`1px solid ${FROST_BORDER}`,borderRadius:10,padding:'14px 18px',marginBottom:16,fontSize:14,color:DIM,display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:10}}>
               <span>🍺 Castle Lager BokTowns — remote viewing (big screens) for RGR games. Assign to dealerships.</span>
               <button onClick={()=>setAddBokTown(true)} style={{background:ORANGE,color:'#fff',fontWeight:700,fontSize:13,padding:'8px 16px',borderRadius:8,border:'none',cursor:'pointer'}}>🍺 + Add BokTown</button>
             </div>
@@ -778,7 +781,7 @@ function App(){
                 const urgent=unassigned>0&&!past&&days<=14;
                 const pct=total>0?Math.min(100,(allocated/total)*100):0;
                 return(
-                  <div key={v.id} style={{background:'#1c1409',border:`2px solid ${urgent?'#ef4444':ORANGE}`,borderRadius:12,overflow:'hidden',opacity:past?0.6:1,boxShadow:`0 0 14px ${ORANGE}22`}}>
+                  <div key={v.id} style={{...FROST,background:'rgba(28,20,9,0.68)',border:`2px solid ${urgent?'#ef4444':ORANGE}`,borderRadius:12,overflow:'hidden',opacity:past?0.6:1,boxShadow:`0 0 22px ${ORANGE}44,0 4px 24px rgba(0,0,0,0.3)`}}>
                     <div onClick={()=>setExpanded(expanded===v.id?null:v.id)} style={{display:'flex',alignItems:'center',padding:'14px 20px',cursor:'pointer',gap:12,background:`linear-gradient(90deg,${ORANGE}11,transparent)`}}>
                       <span style={{fontSize:24}}>📺</span>
                       <div style={{flex:1}}>
