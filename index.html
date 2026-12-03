@@ -58,7 +58,7 @@ const getTypeStyle=(t='')=>{const k=t.toLowerCase();for(const[key,v] of Object.e
 const mkCats=(ov={})=>Object.fromEntries(CATS.map(c=>[c.id,{total:'',allocations:[],breakdown:'',...(ov[c.id]||{})}]));
 const mkGameCatMeta=()=>Object.fromEntries(CATS.map(c=>[c.id,{label:c.label,hidden:false}]));
 const uid=()=>Math.random().toString(36).slice(2,9);
-const daysUntil=d=>Math.ceil((new Date(d)-new Date().setHours(0,0,0,0))/86400000);
+const daysUntil=d=>{const p=d.split('-').map(Number);const target=new Date(p[0],p[1]-1,p[2]);const today=new Date();today.setHours(0,0,0,0);return Math.round((target-today)/86400000);};
 const getAlloc=cat=>(cat.allocations||[]).reduce((s,a)=>s+(parseInt(a.qty)||0),0);
 const fmtDate=d=>new Date(d+'T00:00:00').toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 
