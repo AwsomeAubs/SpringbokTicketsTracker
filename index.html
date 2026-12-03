@@ -263,7 +263,7 @@ function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDel
           </div>
           {/* Meta: date · venue */}
           <div style={{fontSize:13,color:DIM,display:'flex',alignItems:'center',gap:5,flexWrap:'wrap',marginBottom:6}}>
-            <input type="date" value={game.date} onClick={e=>e.stopPropagation()} onChange={e=>onUpdateField(game.id,'date',e.target.value)}
+            <input type="date" value={game.date} onClick={e=>e.stopPropagation()} onChange={e=>{e.stopPropagation();if(e.target.value&&e.target.value.length===10)onUpdateField(game.id,'date',e.target.value);}}
               style={{background:'transparent',border:'none',color:DIM,fontSize:13,cursor:'pointer',outline:'none',padding:0}}/>
             <span style={{color:'rgba(255,255,255,0.15)'}}>·</span>
             <EditField value={game.location} onSave={v=>onUpdateField(game.id,'location',v)} style={{color:DIM,fontSize:13}} inputStyle={{fontSize:13,width:220}}/>
@@ -457,7 +457,7 @@ function EventCard({event,expanded,onToggle,onUpdateTotal,onAdd,onToggleConfirm,
                   title="Click to edit">{event.type}</span>}
           </div>
           <div style={{fontSize:13,color:DIM,display:'flex',alignItems:'center',gap:5,flexWrap:'wrap'}}>
-            <input type="date" value={event.date} onClick={e=>e.stopPropagation()} onChange={e=>onUpdateField(event.id,'date',e.target.value)}
+            <input type="date" value={event.date} onClick={e=>e.stopPropagation()} onChange={e=>{e.stopPropagation();if(e.target.value&&e.target.value.length===10)onUpdateField(event.id,'date',e.target.value);}}
               style={{background:'transparent',border:'none',color:DIM,fontSize:13,cursor:'pointer',outline:'none',padding:0}}/>
             <span style={{color:'rgba(255,255,255,0.15)'}}>·</span>
             <EditField value={event.location||'TBC'} onSave={v=>onUpdateField(event.id,'location',v)} style={{color:DIM,fontSize:13}} inputStyle={{fontSize:13,width:180}}/>
@@ -947,7 +947,7 @@ function App(){
                           {urgent&&<span style={{background:'rgba(239,68,68,0.15)',color:'#ef4444',fontSize:10,padding:'2px 8px',borderRadius:4,fontWeight:800,border:'1px solid rgba(239,68,68,0.3)'}}>URGENT</span>}
                         </div>
                         <div style={{fontSize:13,color:DIM,display:'flex',alignItems:'center',gap:5,flexWrap:'wrap'}}>
-                          <input type="date" value={v.date} onClick={e=>e.stopPropagation()} onChange={e=>upViewing(v.id,x=>({...x,date:e.target.value}))}
+                          <input type="date" value={v.date} onClick={e=>e.stopPropagation()} onChange={e=>{e.stopPropagation();if(e.target.value&&e.target.value.length===10)upViewing(v.id,x=>({...x,date:e.target.value}));}}
                             style={{background:'transparent',border:'none',color:DIM,fontSize:13,cursor:'pointer',outline:'none',padding:0}}/>
                           <span style={{color:'rgba(255,255,255,0.15)'}}>·</span>
                           <EditField value={v.location} onSave={val=>upViewing(v.id,x=>({...x,location:val}))} style={{color:DIM,fontSize:13}} inputStyle={{fontSize:13,width:180}}/>
