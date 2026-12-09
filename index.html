@@ -8,7 +8,7 @@
   <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone@7.23.9/babel.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     body{background:#08111a;font-family:'DM Sans',sans-serif;color:#e6edf3;position:relative}
@@ -23,12 +23,29 @@
     @keyframes urgency-ring{0%{box-shadow:0 0 0 0 currentColor}70%{box-shadow:0 0 0 5px transparent}100%{box-shadow:0 0 0 0 transparent}}
     input:focus,select:focus{outline:none;border-color:rgba(0,132,61,0.45)!important;box-shadow:0 0 0 2px rgba(0,132,61,0.08)!important;}
   </style>
+  <style id="vt-look">
+    /* Hyundai Marketing look — shared with Vehicle Tracker: deep glass, hairlines, pills, light type */
+    :root{--cy:#00AAD2}
+    html,body{background:#05080f!important;font-family:Inter,'DM Sans',sans-serif!important;letter-spacing:.005em}
+    body::before{background:radial-gradient(1200px 600px at 80% -10%,rgba(13,42,74,.55),transparent),radial-gradient(900px 500px at -10% 110%,rgba(27,42,74,.45),transparent)!important}
+    input,button,select{font-family:Inter,'DM Sans',sans-serif!important}
+    [style*="Barlow"]{font-family:Inter,sans-serif!important;font-weight:400!important;letter-spacing:-.01em!important}
+    button{border-radius:999px!important;border-color:rgba(255,255,255,.16)!important;box-shadow:none!important}
+    button:hover{opacity:1;filter:brightness(1.15)}
+    input,select,textarea{border-radius:12px!important;background-color:rgba(255,255,255,.03)!important;border-color:rgba(255,255,255,.12)!important}
+    input:focus,select:focus{border-color:rgba(0,170,210,.6)!important;box-shadow:0 0 0 3px rgba(0,170,210,.12)!important}
+    [style*="border-radius: 16px"]{border-radius:20px!important}
+    [style*="border-radius: 10px"]{border-radius:14px!important}
+    [style*="blur(14px)"]{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012))!important;-webkit-backdrop-filter:blur(22px) saturate(160%)!important;backdrop-filter:blur(22px) saturate(160%)!important;border-color:rgba(255,255,255,.09)!important}
+    header,[style*="position: sticky"]{background:rgba(5,8,15,.72)!important;-webkit-backdrop-filter:blur(22px) saturate(160%)!important;backdrop-filter:blur(22px) saturate(160%)!important;border-bottom-color:rgba(255,255,255,.08)!important}
+    ::-webkit-scrollbar-track{background:#05080f}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14)}
+  </style>
 </head>
 <body>
   <div id="root"></div>
   <script type="text/babel" data-presets="react">
     const {useState,useEffect,useRef}=React;
-const GRN='#00843D',GOLD='#FFB612',BG='#0d1117',CARD='#161b22',CARD2='#1f2430',BORDER='#30363d',TEXT='#e6edf3',DIM='#8b949e',ORANGE='#f97316';
+const GRN='#00843D',GOLD='#FFB612',BG='#05080f',CARD='#0b111c',CARD2='#121a2a',BORDER='rgba(255,255,255,0.10)',TEXT='#e9eef7',DIM='#7d8aa3',ORANGE='#f97316';
 const FROST={background:'rgba(22,27,34,0.60)',backdropFilter:'blur(14px)',WebkitBackdropFilter:'blur(14px)',boxShadow:'0 4px 24px rgba(0,0,0,0.28),inset 0 1px 0 rgba(255,255,255,0.055)'};
 const FROST_BORDER='rgba(255,255,255,0.085)';
 const GIST_ID='0728ec44e778fb3d45cfdeb496692b7b';
