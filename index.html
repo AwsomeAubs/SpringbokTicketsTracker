@@ -51,6 +51,10 @@ const FROST_BORDER='rgba(255,255,255,0.085)';
 const GIST_ID='0728ec44e778fb3d45cfdeb496692b7b';
 const GIST_FILE='springbok-data.json';
 const LS_TOKEN='hsa-gh-token';
+const LS_KEY='hsa-springbok-v15';
+const LS_KEY_OLD='hsa-springbok-v14';
+const SUPPORTED_YEARS=[2026,2027];
+const EMPTY_YEAR={games:[],events:[],viewing:[]};
 
 const CATS=[
   {id:'stadium',    label:'Contractual · In-Stadium', color:'#00843D', icon:'🎫'},
@@ -570,6 +574,8 @@ function InlineForm({fields,onSave,onCancel,title,accent}){
 function App(){
   const [data,setData]=useState({games:INIT_GAMES,events:INIT_EVENTS,viewing:INIT_VIEWING});
   const [loaded,setLoaded]=useState(false);
+  const [activeYear,setActiveYear]=useState(2026);
+  const allYearsRef=useRef({2026:{games:INIT_GAMES,events:INIT_EVENTS,viewing:INIT_VIEWING},2027:{...EMPTY_YEAR}});
   const [tab,setTab]=useState('games');
   const [expanded,setExpanded]=useState(null);
   const [modal,setModal]=useState(null);
@@ -596,15 +602,31 @@ function App(){
     setShowTokenSetup(false);
   };
 
+  // Helper: parse Gist/LS payload into {yearData, allYears, ts}
+  const parseRec=(rec,yr)=>{
+    if(rec&&rec._schema==='v2'&&rec.years){
+      return{yearData:rec.years[yr]||{...EMPTY_YEAR},allYears:rec.years,ts:rec._ts||0};
+    }else if(rec&&Array.isArray(rec.games)){
+      const{_ts,...ld}=rec;
+      return{yearData:ld,allYears:{2026:ld},ts:_ts||0};
+    }
+    return null;
+  };
+
   // LOAD: localStorage first (instant), then Gist overwrites if newer
   useEffect(()=>{
-    try{const l=localStorage.getItem('hsa-springbok-v14');if(l){const p=JSON.parse(l);if(p&&p.games){const{_ts,...ld}=p;setData(ld);dataTs.current=_ts||0;}}}catch{}
+    try{
+      const lv2=localStorage.getItem(LS_KEY);
+      const lv1=localStorage.getItem(LS_KEY_OLD);
+      const raw=lv2||lv1;
+      if(raw){const p=JSON.parse(raw);const r=parseRec(p,activeYear);if(r){allYearsRef.current={...allYearsRef.current,...r.allYears};setData(r.yearData);dataTs.current=r.ts;}}
+    }catch{}
     const tok=ghTok.current;
     if(!tok){setShowTokenSetup(true);setLoaded(true);setSaveStatus('⚠ token needed');return;}
     setSaveStatus('syncing...');
     fetch(`https://api.github.com/gists/${GIST_ID}`,{headers:{'Authorization':`Bearer ${tok}`,'Accept':'application/vnd.github.v3+json'}})
       .then(r=>r.ok?r.json():Promise.reject('api-err'))
-      .then(j=>{const content=j.files[GIST_FILE]?.content;if(!content)return;const rec=JSON.parse(content);if(rec&&Array.isArray(rec.games)){const{_ts,...jd}=rec;suppressSave.current=true;setData(jd);dataTs.current=_ts||Date.now();try{localStorage.setItem('hsa-springbok-v14',JSON.stringify(rec));}catch{}setSaveStatus('synced ✓');}else{setSaveStatus('ready ✓');}})
+      .then(j=>{const content=j.files[GIST_FILE]?.content;if(!content)return;const rec=JSON.parse(content);const r=parseRec(rec,activeYear);if(r){allYearsRef.current={...allYearsRef.current,...r.allYears};suppressSave.current=true;setData(r.yearData);dataTs.current=r.ts;try{localStorage.setItem(LS_KEY,JSON.stringify(rec));}catch{}setSaveStatus('synced ✓');}else{setSaveStatus('ready ✓');}})
       .catch(()=>setSaveStatus('offline — local backup'))
       .finally(()=>setLoaded(true));
   },[]);
@@ -616,7 +638,7 @@ function App(){
     setSaveStatus('syncing...');
     fetch(`https://api.github.com/gists/${GIST_ID}`,{headers:{'Authorization':`Bearer ${ghToken}`,'Accept':'application/vnd.github.v3+json'}})
       .then(r=>r.ok?r.json():Promise.reject('api-err'))
-      .then(j=>{const content=j.files[GIST_FILE]?.content;if(!content)return;const rec=JSON.parse(content);if(rec&&Array.isArray(rec.games)){const{_ts,...jd}=rec;suppressSave.current=true;setData(jd);dataTs.current=_ts||Date.now();try{localStorage.setItem('hsa-springbok-v14',JSON.stringify(rec));}catch{}setSaveStatus('synced ✓');}else{setSaveStatus('ready ✓');}})
+      .then(j=>{const content=j.files[GIST_FILE]?.content;if(!content)return;const rec=JSON.parse(content);const r=parseRec(rec,activeYear);if(r){allYearsRef.current={...allYearsRef.current,...r.allYears};suppressSave.current=true;setData(r.yearData);dataTs.current=r.ts;try{localStorage.setItem(LS_KEY,JSON.stringify(rec));}catch{}setSaveStatus('synced ✓');}else{setSaveStatus('ready ✓');}})
       .catch(()=>setSaveStatus('offline — local backup'));
   },[ghToken]);
 
@@ -624,8 +646,10 @@ function App(){
   useEffect(()=>{
     if(!loaded)return;
     const ts=Date.now();
-    const payload={...data,_ts:ts};
-    try{localStorage.setItem('hsa-springbok-v14',JSON.stringify(payload));}catch{}
+    const updatedYears={...allYearsRef.current,[activeYear]:data};
+    allYearsRef.current=updatedYears;
+    const payload={_schema:'v2',years:updatedYears,_ts:ts};
+    try{localStorage.setItem(LS_KEY,JSON.stringify(payload));}catch{}
     if(suppressSave.current){suppressSave.current=false;return;}
     const tok=ghTok.current;
     if(!tok)return;
@@ -649,12 +673,13 @@ function App(){
           if(!j)return;
           const content=j.files[GIST_FILE]?.content;if(!content)return;
           const rec=JSON.parse(content);
-          if(rec&&Array.isArray(rec.games)&&(rec._ts||0)>dataTs.current){
-            const{_ts,...jd}=rec;
-            dataTs.current=rec._ts;
+          const r=parseRec(rec,activeYear);
+          if(r&&r.ts>dataTs.current){
+            allYearsRef.current={...allYearsRef.current,...r.allYears};
+            dataTs.current=r.ts;
             suppressSave.current=true;
-            setData(jd);
-            try{localStorage.setItem('hsa-springbok-v14',JSON.stringify(rec));}catch{}
+            setData(r.yearData);
+            try{localStorage.setItem(LS_KEY,JSON.stringify(rec));}catch{}
             setSaveStatus('↻ synced from other tab ✓');
             setTimeout(()=>setSaveStatus('saved ✓'),3000);
           }
@@ -704,6 +729,67 @@ function App(){
   const togConfViewing=(vId,aId)=>upViewing(vId,v=>({...v,allocations:(v.allocations||[]).map(a=>a.id===aId?{...a,confirmed:!a.confirmed}:a)}));
   const delAllocViewing=(vId,aId)=>upViewing(vId,v=>({...v,allocations:(v.allocations||[]).filter(a=>a.id!==aId)}));
 
+  // Year switching — saves current year's data, loads new year's
+  const switchYear=(yr)=>{
+    if(yr===activeYear)return;
+    allYearsRef.current={...allYearsRef.current,[activeYear]:data};
+    const newYearData=allYearsRef.current[yr]||{...EMPTY_YEAR};
+    suppressSave.current=true;
+    setData(newYearData);
+    setActiveYear(yr);
+    setTab('games');
+    setExpanded(null);
+  };
+
+  // Excel export — dynamically loads SheetJS, then writes workbook
+  const exportExcel=async(yr)=>{
+    const yd=yr===activeYear?data:(allYearsRef.current[yr]||EMPTY_YEAR);
+    if(!window.XLSX){
+      await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+    }
+    const wb=window.XLSX.utils.book_new();
+    // --- Summary sheet ---
+    const sumRows=[['Type','Name','Date','Location','Total Tickets','Assigned','Unassigned','% Assigned','Status']];
+    for(const g of(yd.games||[])){
+      const tt=CATS.reduce((s,c)=>s+(parseInt(g.categories?.[c.id]?.total)||0),0);
+      const ta=CATS.reduce((s,c)=>s+getAlloc(g.categories?.[c.id]||{}),0);
+      const ua=tt-ta;
+      sumRows.push(['Game',g.match||'',g.date,`${g.stadium||''} ${g.time?'@ '+g.time:''}`.trim(),tt,ta,ua,tt>0?Math.round(ta/tt*100)+'%':'-',ua===0&&tt>0?'✓ Complete':ua>0?'⚠ Partial':'—']);
+    }
+    for(const e of(yd.events||[])){const tt=parseInt(e.total)||0;const ta=(e.allocations||[]).reduce((s,a)=>s+(parseInt(a.qty)||0),0);sumRows.push(['Special Event',e.name||e.match||'',e.date,e.location||'',tt,ta,tt-ta,tt>0?Math.round(ta/tt*100)+'%':'-',ta>=tt&&tt>0?'✓ Complete':ta>0?'⚠ Partial':'—']);}
+    for(const v of(yd.viewing||[])){const tc=parseInt(v.capacity)||0;const ta=(v.allocations||[]).reduce((s,a)=>s+(parseInt(a.qty)||0),0);sumRows.push(['BokTown',v.name||'BokTown',v.date,v.venue||'',tc,ta,tc-ta,tc>0?Math.round(ta/tc*100)+'%':'-',ta>=tc&&tc>0?'✓ Complete':ta>0?'⚠ Partial':'—']);}
+    window.XLSX.utils.book_append_sheet(wb,window.XLSX.utils.aoa_to_sheet(sumRows),`Summary ${yr}`);
+    // --- Games detail sheet ---
+    const gRows=[['Game','Date','Type','Stadium','Time','Category','Category Label','Cat Total','Person','Dept/Group','Notes','Qty','Confirmed']];
+    for(const g of(yd.games||[])){
+      for(const cat of CATS){
+        const cd=g.categories?.[cat.id]||{};const catLabel=g.catMeta?.[cat.id]?.label||cat.label;const catTotal=parseInt(cd.total)||0;
+        for(const a of(cd.allocations||[])){gRows.push([g.match,g.date,g.type||'',g.stadium||'',g.time||'',cat.id,catLabel,catTotal,a.manager,a.dept||'',a.notes||'',parseInt(a.qty)||0,a.confirmed?'Yes':'No']);}
+        if(!(cd.allocations||[]).length&&catTotal>0)gRows.push([g.match,g.date,g.type||'',g.stadium||'',g.time||'',cat.id,catLabel,catTotal,'(none)','','',0,'']);
+      }
+      for(const cc of(g.customCats||[])){for(const a of(cc.allocations||[])){gRows.push([g.match,g.date,g.type||'',g.stadium||'',g.time||'','custom',cc.label,parseInt(cc.total)||0,a.manager,a.dept||'',a.notes||'',parseInt(a.qty)||0,a.confirmed?'Yes':'No']);}}
+    }
+    window.XLSX.utils.book_append_sheet(wb,window.XLSX.utils.aoa_to_sheet(gRows),`Games ${yr}`);
+    // --- Events sheet ---
+    const eRows=[['Event','Date','Type','Location','Total','Person','Dept','Notes','Qty','Confirmed']];
+    for(const e of(yd.events||[])){
+      const baseTotal=parseInt(e.total)||0;
+      for(const a of(e.allocations||[])){eRows.push([e.name||e.match||'',e.date,e.type||'',e.location||'',baseTotal,a.manager,a.dept||'',a.notes||'',parseInt(a.qty)||0,a.confirmed?'Yes':'No']);}
+      for(const cc of(e.customCats||[])){for(const a of(cc.allocations||[])){eRows.push([e.name||e.match||'',e.date,e.type||'',e.location||'',parseInt(cc.total)||0,a.manager,a.dept||'',a.notes||'',parseInt(a.qty)||0,a.confirmed?'Yes':'No']);}}
+      if(!(e.allocations||[]).length&&!(e.customCats||[]).length)eRows.push([e.name||e.match||'',e.date,e.type||'',e.location||'',baseTotal,'(none)','','',0,'']);
+    }
+    window.XLSX.utils.book_append_sheet(wb,window.XLSX.utils.aoa_to_sheet(eRows),`Events ${yr}`);
+    // --- BokTowns sheet ---
+    const vRows=[['Venue','Date','Capacity','Person','Dept','Notes','Qty','Confirmed']];
+    for(const v of(yd.viewing||[])){
+      const cap=parseInt(v.capacity)||0;
+      for(const a of(v.allocations||[])){vRows.push([v.name||'BokTown',v.date,cap,a.manager,a.dept||'',a.notes||'',parseInt(a.qty)||0,a.confirmed?'Yes':'No']);}
+      if(!(v.allocations||[]).length)vRows.push([v.name||'BokTown',v.date,cap,'(none)','','',0,'']);
+    }
+    window.XLSX.utils.book_append_sheet(wb,window.XLSX.utils.aoa_to_sheet(vRows),`Boktowns ${yr}`);
+    window.XLSX.writeFile(wb,`Springbok-Tickets-${yr}.xlsx`);
+  };
+
   const sortedGames=[...data.games].sort((a,b)=>new Date(a.date)-new Date(b.date));
   const sortedEvents=[...(data.events||[])].sort((a,b)=>new Date(a.date)-new Date(b.date));
   const sortedViewing=[...(data.viewing||[])].sort((a,b)=>new Date(a.date)-new Date(b.date));
@@ -751,7 +837,7 @@ function App(){
             <div style={{width:36,height:36,background:`linear-gradient(135deg,${GRN},#005a27)`,borderRadius:8,display:'flex',alignItems:'center',justifyContent:'center',fontSize:20,flexShrink:0}}>🏉</div>
             <div>
               <div style={{fontFamily:"'Barlow Condensed'",fontSize:21,fontWeight:900,letterSpacing:1.6,lineHeight:1}}>SPRINGBOK TICKET TRACKER</div>
-              <div style={{fontSize:11,color:DIM,letterSpacing:0.8,textTransform:'uppercase',marginTop:1}}>Hyundai SA · Sponsorship Management</div>
+              <div style={{fontSize:11,color:DIM,letterSpacing:0.8,textTransform:'uppercase',marginTop:1}}>Hyundai SA · Sponsorship Management · <span style={{color:GOLD}}>{activeYear} Season</span></div>
             </div>
           </div>
           <div style={{display:'flex',alignItems:'center',gap:8}}>
@@ -767,6 +853,30 @@ function App(){
       </header>
 
       <div style={{maxWidth:1100,margin:'0 auto',padding:'24px 24px 60px'}}>
+
+        {/* Year switcher */}
+        <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:20,flexWrap:'wrap',gap:10}}>
+          <div style={{display:'flex',gap:6,background:'rgba(255,255,255,0.04)',borderRadius:12,padding:4,border:`1px solid ${BORDER}`}}>
+            {SUPPORTED_YEARS.map(yr=>{
+              const isActive=yr===activeYear;
+              const isPast=yr<2027;
+              return(
+                <button key={yr} onClick={()=>switchYear(yr)}
+                  style={{background:isActive?GRN:'transparent',color:isActive?'#fff':DIM,fontFamily:"'Barlow Condensed'",fontSize:14,fontWeight:900,letterSpacing:1.2,padding:'7px 20px',borderRadius:9,border:'none',cursor:'pointer',display:'flex',alignItems:'center',gap:7,transition:'all 0.18s ease'}}>
+                  {yr}
+                  <span style={{fontSize:10,fontWeight:800,letterSpacing:0.6,opacity:0.85,textTransform:'uppercase'}}>
+                    {isPast&&yr<new Date().getFullYear()+1?'✓ DONE':'→ NEW'}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <button onClick={()=>exportExcel(activeYear)}
+            style={{...FROST,border:`1px solid ${FROST_BORDER}`,borderRadius:10,padding:'8px 18px',cursor:'pointer',display:'flex',alignItems:'center',gap:8,color:GOLD,fontSize:12,fontWeight:700,letterSpacing:0.5}}>
+            <span style={{fontSize:16}}>📊</span>
+            Download {activeYear} Excel
+          </button>
+        </div>
 
         {/* Stats bar */}
         <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:12,marginBottom:28}}>
