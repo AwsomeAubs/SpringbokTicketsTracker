@@ -11,43 +11,40 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{background:#08111a;font-family:'DM Sans',sans-serif;color:#e6edf3;position:relative}
-    body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 52% at 8% 10%,rgba(0,132,61,0.22) 0%,transparent 62%),radial-gradient(ellipse 55% 48% at 92% 88%,rgba(255,182,18,0.14) 0%,transparent 60%),radial-gradient(ellipse 40% 34% at 74% 14%,rgba(29,111,164,0.15) 0%,transparent 54%),radial-gradient(ellipse 34% 30% at 26% 84%,rgba(249,115,22,0.09) 0%,transparent 52%);pointer-events:none;z-index:0}
-    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#08111a}
-    ::-webkit-scrollbar-thumb{background:#30363d;border-radius:3px}
+    html,body{background:#040a16;font-family:'Inter','DM Sans',sans-serif;color:#e9eef7;position:relative;letter-spacing:.005em}
+    body::before{content:'';position:fixed;inset:0;
+      background:
+        radial-gradient(ellipse 110% 55% at 8% -8%,rgba(0,170,210,0.24) 0%,transparent 55%),
+        radial-gradient(ellipse 80% 50% at 92% 105%,rgba(0,132,61,0.20) 0%,transparent 50%),
+        radial-gradient(ellipse 60% 40% at 48% 55%,rgba(255,182,18,0.07) 0%,transparent 50%),
+        radial-gradient(ellipse 50% 35% at 78% 18%,rgba(29,111,164,0.14) 0%,transparent 45%);
+      pointer-events:none;z-index:0}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#040a16}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:3px}
     input[type=number]::-webkit-inner-spin-button{opacity:0.4}
-    input,button,select{font-family:'DM Sans',sans-serif}
-    button{transition:opacity 0.14s ease;}
-    button:hover{opacity:0.80;}
+    input,button,select{font-family:'Inter','DM Sans',sans-serif}
+    button{transition:all 0.15s ease;}
+    button:hover{filter:brightness(1.14);}
+    input:focus,select:focus{outline:none;border-color:rgba(0,170,210,0.55)!important;box-shadow:0 0 0 3px rgba(0,170,210,0.10)!important;}
     @keyframes urgency-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
     @keyframes urgency-ring{0%{box-shadow:0 0 0 0 currentColor}70%{box-shadow:0 0 0 5px transparent}100%{box-shadow:0 0 0 0 transparent}}
-    input:focus,select:focus{outline:none;border-color:rgba(0,132,61,0.45)!important;box-shadow:0 0 0 2px rgba(0,132,61,0.08)!important;}
-  </style>
-  <style id="vt-look">
-    /* Hyundai Marketing look — shared with Vehicle Tracker: deep glass, hairlines, pills, light type */
-    :root{--cy:#00AAD2}
-    html,body{background:#05080f!important;font-family:Inter,'DM Sans',sans-serif!important;letter-spacing:.005em}
-    body::before{background:radial-gradient(1200px 600px at 80% -10%,rgba(13,42,74,.55),transparent),radial-gradient(900px 500px at -10% 110%,rgba(27,42,74,.45),transparent)!important}
-    input,button,select{font-family:Inter,'DM Sans',sans-serif!important}
-    [style*="Barlow"]{font-family:Inter,sans-serif!important;font-weight:400!important;letter-spacing:-.01em!important}
-    button{border-radius:999px!important;border-color:rgba(255,255,255,.16)!important;box-shadow:none!important}
-    button:hover{opacity:1;filter:brightness(1.15)}
-    input,select,textarea{border-radius:12px!important;background-color:rgba(255,255,255,.03)!important;border-color:rgba(255,255,255,.12)!important}
-    input:focus,select:focus{border-color:rgba(0,170,210,.6)!important;box-shadow:0 0 0 3px rgba(0,170,210,.12)!important}
-    [style*="border-radius: 16px"]{border-radius:20px!important}
-    [style*="border-radius: 10px"]{border-radius:14px!important}
-    [style*="blur(14px)"]{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012))!important;-webkit-backdrop-filter:blur(22px) saturate(160%)!important;backdrop-filter:blur(22px) saturate(160%)!important;border-color:rgba(255,255,255,.09)!important}
-    header,[style*="position: sticky"]{background:rgba(5,8,15,.72)!important;-webkit-backdrop-filter:blur(22px) saturate(160%)!important;backdrop-filter:blur(22px) saturate(160%)!important;border-bottom-color:rgba(255,255,255,.08)!important}
-    ::-webkit-scrollbar-track{background:#05080f}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14)}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes glow{0%,100%{filter:drop-shadow(0 0 18px rgba(0,132,61,0.55))}50%{filter:drop-shadow(0 0 32px rgba(0,132,61,0.90))}}
+    @keyframes nudge-ring{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.5)}50%{box-shadow:0 0 0 8px rgba(239,68,68,0)}}
+    @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
   </style>
 </head>
 <body>
   <div id="root"></div>
   <script type="text/babel" data-presets="react">
-    const {useState,useEffect,useRef}=React;
-const GRN='#00843D',GOLD='#FFB612',BG='#05080f',CARD='#0b111c',CARD2='#121a2a',BORDER='rgba(255,255,255,0.10)',TEXT='#e9eef7',DIM='#7d8aa3',ORANGE='#f97316';
-const FROST={background:'rgba(22,27,34,0.60)',backdropFilter:'blur(14px)',WebkitBackdropFilter:'blur(14px)',boxShadow:'0 4px 24px rgba(0,0,0,0.28),inset 0 1px 0 rgba(255,255,255,0.055)'};
-const FROST_BORDER='rgba(255,255,255,0.085)';
+    const {useState,useEffect,useRef,useMemo}=React;
+
+/* ── Tokens ─────────────────────────────────────────────────────── */
+const GRN='#00843D',GOLD='#FFB612',CYAN='#00AAD2',ORANGE='#f97316';
+const BG='#040a16',CARD='#0b1221',CARD2='#111929';
+const BORDER='rgba(255,255,255,0.09)',TEXT='#e9eef7',DIM='#7d8fa8';
+const FROST={background:'rgba(255,255,255,0.045)',backdropFilter:'blur(22px) saturate(160%)',WebkitBackdropFilter:'blur(22px) saturate(160%)',boxShadow:'0 4px 28px rgba(0,0,0,0.30),inset 0 1px 0 rgba(255,255,255,0.065)'};
+const FROST_BORDER='rgba(255,255,255,0.09)';
 const GIST_ID='0728ec44e778fb3d45cfdeb496692b7b';
 const GIST_FILE='springbok-data.json';
 const LS_TOKEN='hsa-gh-token';
@@ -56,13 +53,13 @@ const LS_KEY_OLD='hsa-springbok-v14';
 const SUPPORTED_YEARS=[2026,2027];
 const EMPTY_YEAR={games:[],events:[],viewing:[]};
 
+/* ── Cats ────────────────────────────────────────────────────────── */
 const CATS=[
   {id:'stadium',    label:'Contractual · In-Stadium', color:'#00843D', icon:'🎫'},
   {id:'hospitality',label:'Contractual · Hospitality', color:'#1d6fa4', icon:'🥂'},
   {id:'purchased',  label:'Purchased Tickets',         color:'#9333ea', icon:'💳'},
   {id:'special',    label:'Individual / Special Paid', color:'#ea8c33', icon:'⭐'},
 ];
-
 const TYPE_COLORS={
   'nations championship':           {bg:'#1d6fa422',color:'#4da6e8'},
   'yesplay cup':                    {bg:'#0d948822',color:'#2dd4bf'},
@@ -76,13 +73,16 @@ const TYPE_COLORS={
 };
 const getTypeStyle=(t='')=>{const k=t.toLowerCase();for(const[key,v] of Object.entries(TYPE_COLORS)){if(k.includes(key))return v;}return{bg:GRN+'22',color:GRN};};
 
+/* ── Helpers ────────────────────────────────────────────────────── */
 const mkCats=(ov={})=>Object.fromEntries(CATS.map(c=>[c.id,{total:'',allocations:[],breakdown:'',...(ov[c.id]||{})}]));
 const mkGameCatMeta=()=>Object.fromEntries(CATS.map(c=>[c.id,{label:c.label,hidden:false}]));
 const uid=()=>Math.random().toString(36).slice(2,9);
 const daysUntil=d=>{const p=d.split('-').map(Number);const target=new Date(p[0],p[1]-1,p[2]);const today=new Date();today.setHours(0,0,0,0);return Math.round((target-today)/86400000);};
 const getAlloc=cat=>(cat.allocations||[]).reduce((s,a)=>s+(parseInt(a.qty)||0),0);
 const fmtDate=d=>new Date(d+'T00:00:00').toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const fmtShort=d=>new Date(d+'T00:00:00').toLocaleDateString('en-ZA',{day:'numeric',month:'short'});
 
+/* ── Init data ──────────────────────────────────────────────────── */
 const INIT_GAMES=[
   {id:'g1',date:'2026-06-20',match:'Springboks vs Barbarians',location:'Nelson Mandela Bay Stadium, Gqeberha',type:'YesPlay Cup (Friendly)',
    categories:mkCats({stadium:{total:'0',breakdown:'FOC: N/A'},hospitality:{total:'0',breakdown:'Suite FOC: N/A'},purchased:{total:'20',breakdown:'RTB · Cat A: 20'},special:{total:'10',breakdown:'10 shared hospitality to purchase'}}),catMeta:mkGameCatMeta(),customCats:[]},
@@ -98,20 +98,18 @@ const INIT_GAMES=[
   {id:'g8',date:'2026-09-12',match:'Springboks vs All Blacks (TM4)',location:'M&T Bank Stadium, Baltimore (USA)',type:"Rugby's Greatest Rivalry (RGR)",categories:mkCats(),catMeta:mkGameCatMeta(),customCats:[]},
   {id:'g9',date:'2026-12-05',match:'Springbok Sevens',location:'DHL Stadium, Cape Town',type:'Nations Championship (Sevens)',categories:mkCats(),catMeta:mkGameCatMeta(),customCats:[]},
 ];
-
 const INIT_EVENTS=[
   {id:'e1',date:'2026-06-23',name:'An Evening with the Springboks',type:'Charity Dinner',location:'The Forum Hyde Park, Sandton',total:'',notes:'R3800/ticket · 17:30 for 18:00 · Smart Casual · Dinner, Drinks, Discussion & Auction · Betway/Players Fund',allocations:[],customCats:[]},
   {id:'e2',date:'2026-06-13',name:'Golf Day',type:'Golf Day',location:'TBC',total:'',notes:'RSVP deadline: 5 June via portal',allocations:[],customCats:[]},
   {id:'e3',date:'2026-12-07',name:'World Rugby Event',type:'World Rugby',location:'Cape Town',total:'',notes:'December event — date and venue to be confirmed',allocations:[],customCats:[]},
 ];
-
 const INIT_VIEWING=[
   {id:'v1',date:'2026-08-22',match:'Springboks vs All Blacks (TM1)',location:'TBC – Joburg area',tickets:'20',allocations:[],notes:'Big screen remote viewing · Dealerships',customCats:[]},
   {id:'v2',date:'2026-08-29',match:'Springboks vs All Blacks (TM2)',location:'TBC – Cape Town area',tickets:'20',allocations:[],notes:'Big screen remote viewing · Dealerships',customCats:[]},
   {id:'v3',date:'2026-09-05',match:'Springboks vs All Blacks (TM3)',location:'TBC – Bloemfontein area',tickets:'20',allocations:[],notes:'Big screen remote viewing · Dealerships',customCats:[]},
 ];
 
-/* ── Section divider ───────────────────────────────────────────── */
+/* ── Section divider ─────────────────────────────────────────────── */
 function SectionDivider({label,count,color,actions}){
   const c=color||DIM;
   return(
@@ -124,36 +122,76 @@ function SectionDivider({label,count,color,actions}){
   );
 }
 
-/* ── Alloc modal ───────────────────────────────────────────────── */
-function AllocModal({target,onSave,onClose}){
+/* ── Alloc modal ─────────────────────────────────────────────────── */
+function AllocModal({target,onSave,onClose,recipients=[]}){
   const [form,setForm]=useState({manager:'',dept:'',qty:'',notes:''});
+  const [query,setQuery]=useState('');
+  const [showPicker,setShowPicker]=useState(false);
   const cat=target?.catId?CATS.find(c=>c.id===target.catId):null;
   const accent=cat?cat.color:target?.customCatId?target.color||'#9333ea':target?.viewingId?ORANGE:GOLD;
   const title=cat?`${cat.icon}  ${cat.label}`:target?.customCatId?`${target.label||'Custom Category'}`:target?.viewingId?'Allocate to Dealership':'Allocate Invitation';
+  const filtered=query.trim().length>0?recipients.filter(r=>r.name.toLowerCase().includes(query.toLowerCase())||r.dept.toLowerCase().includes(query.toLowerCase())):recipients;
+  const pickRecipient=(r)=>{setForm(x=>({...x,manager:r.name,dept:r.dept}));setShowPicker(false);setQuery('');};
   return(
-    <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.8)',display:'flex',alignItems:'center',justifyContent:'center',zIndex:200}}>
-      <div style={{...FROST,background:'rgba(16,21,30,0.90)',border:'1px solid rgba(255,255,255,0.12)',borderRadius:16,padding:28,width:440,maxWidth:'94vw'}}>
-        <div style={{fontFamily:"'Barlow Condensed'",fontSize:22,fontWeight:800,letterSpacing:1,marginBottom:20,color:accent}}>{title}</div>
+    <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.80)',display:'flex',alignItems:'center',justifyContent:'center',zIndex:200}}>
+      <div style={{...FROST,background:'rgba(12,18,30,0.94)',border:`1px solid ${accent}33`,borderRadius:18,padding:28,width:460,maxWidth:'94vw'}}>
+        <div style={{fontFamily:"'Barlow Condensed'",fontSize:22,fontWeight:800,letterSpacing:1,marginBottom:16,color:accent}}>{title}</div>
+        {/* Recipient picker */}
+        {recipients.length>0&&(
+          <div style={{marginBottom:14}}>
+            <button onClick={()=>setShowPicker(x=>!x)}
+              style={{background:'rgba(0,170,210,0.10)',color:CYAN,fontSize:12,fontWeight:700,padding:'6px 14px',borderRadius:8,border:`1px solid ${CYAN}33`,cursor:'pointer',width:'100%',textAlign:'left'}}>
+              👥 {showPicker?'▲ Hide':'▼ Pick from recipient directory'}{form.manager?` — currently: ${form.manager}`:''}
+            </button>
+            {showPicker&&(
+              <div style={{background:'rgba(4,10,22,0.95)',border:`1px solid ${FROST_BORDER}`,borderRadius:10,marginTop:6,maxHeight:180,overflow:'auto'}}>
+                <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search name or department..."
+                  style={{width:'100%',background:'transparent',border:'none',borderBottom:`1px solid ${BORDER}`,color:TEXT,padding:'8px 12px',fontSize:13}}/>
+                {filtered.length===0&&<div style={{padding:'10px 12px',fontSize:12,color:DIM}}>No matches — type below to add new</div>}
+                {filtered.map(r=>(
+                  <div key={r.id} onClick={()=>pickRecipient(r)}
+                    style={{padding:'9px 12px',cursor:'pointer',borderBottom:`1px solid ${BORDER}`,display:'flex',alignItems:'center',gap:10,transition:'background 0.1s'}}
+                    onMouseEnter={e=>e.currentTarget.style.background='rgba(255,255,255,0.05)'}
+                    onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
+                    <div style={{width:30,height:30,borderRadius:'50%',background:CYAN+'22',color:CYAN,display:'flex',alignItems:'center',justifyContent:'center',fontSize:12,fontWeight:700,flexShrink:0}}>{r.name[0]}</div>
+                    <div>
+                      <div style={{fontSize:13,fontWeight:600,color:TEXT}}>{r.name}</div>
+                      <div style={{fontSize:11,color:DIM}}>{r.dept}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
         {[{label:'Manager / Recipient',key:'manager',placeholder:'e.g. Samantha Bret',type:'text'},{label:'Department / Purpose',key:'dept',placeholder:'e.g. Fleet',type:'text'},{label:'Quantity',key:'qty',placeholder:'0',type:'number'},{label:'Notes (optional)',key:'notes',placeholder:'Any extra detail...',type:'text'}].map(f=>(
-          <div key={f.key} style={{marginBottom:14}}>
-            <div style={{fontSize:11,color:DIM,marginBottom:5,textTransform:'uppercase',letterSpacing:0.8}}>{f.label}</div>
+          <div key={f.key} style={{marginBottom:12}}>
+            <div style={{fontSize:11,color:DIM,marginBottom:4,textTransform:'uppercase',letterSpacing:0.8}}>{f.label}</div>
             <input type={f.type} placeholder={f.placeholder} value={form[f.key]} onChange={e=>setForm(x=>({...x,[f.key]:e.target.value}))}
-              style={{width:'100%',background:BG,border:`1px solid ${BORDER}`,color:TEXT,borderRadius:8,padding:'9px 12px',fontSize:14}}/>
+              style={{width:'100%',background:'rgba(255,255,255,0.04)',border:`1px solid ${BORDER}`,color:TEXT,borderRadius:8,padding:'9px 12px',fontSize:14}}/>
           </div>
         ))}
-        <div style={{display:'flex',gap:10,marginTop:22}}>
+        <div style={{display:'flex',gap:10,marginTop:20}}>
           <button onClick={()=>{if(form.manager&&form.qty)onSave({id:uid(),...form,confirmed:false});}} style={{flex:1,background:accent,color:'#fff',fontWeight:700,fontSize:14,padding:'11px',borderRadius:9,border:'none',cursor:'pointer'}}>Allocate</button>
-          <button onClick={onClose} style={{flex:1,background:CARD2,color:DIM,fontWeight:600,fontSize:14,padding:'11px',borderRadius:9,border:`1px solid ${BORDER}`,cursor:'pointer'}}>Cancel</button>
+          <button onClick={onClose} style={{flex:1,background:'rgba(255,255,255,0.05)',color:DIM,fontWeight:600,fontSize:14,padding:'11px',borderRadius:9,border:`1px solid ${BORDER}`,cursor:'pointer'}}>Cancel</button>
         </div>
       </div>
     </div>
   );
 }
 
-/* ── Alloc row ─────────────────────────────────────────────────── */
+/* ── Alloc row ───────────────────────────────────────────────────── */
 function AllocRow({alloc,accentColor,onToggle,onDelete,onEdit}){
   const [editing,setEditing]=useState(false);
   const [form,setForm]=useState({manager:alloc.manager,dept:alloc.dept,qty:alloc.qty,notes:alloc.notes||''});
+  const sendWA=()=>{
+    const ctx=alloc._ctx||{};
+    const dateStr=ctx.date?` on ${fmtDate(ctx.date)}`:'';
+    const venueStr=ctx.venue?` at ${ctx.venue}`:'';
+    const matchStr=ctx.title?` for ${ctx.title}`:'';
+    const msg=`Hi ${alloc.manager}! Confirming your ${alloc.qty} ticket(s)${matchStr}${dateStr}${venueStr}. Please reply to confirm your attendance. — Hyundai SA Sponsorships 🏉`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,'_blank');
+  };
   if(editing) return(
     <div style={{background:CARD2,border:`1px solid ${accentColor}44`,borderLeft:`3px solid ${accentColor}`,borderRadius:8,padding:'10px 12px',marginBottom:6}}>
       <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8,marginBottom:8}}>
@@ -172,27 +210,28 @@ function AllocRow({alloc,accentColor,onToggle,onDelete,onEdit}){
     </div>
   );
   return(
-    <div style={{display:'flex',alignItems:'center',gap:10,padding:'9px 12px',background:alloc.confirmed?'rgba(34,197,94,0.06)':'rgba(255,255,255,0.02)',border:`1px solid ${alloc.confirmed?'rgba(34,197,94,0.25)':'rgba(255,255,255,0.06)'}`,borderLeft:`3px solid ${alloc.confirmed?'#22c55e':accentColor}`,borderRadius:8,marginBottom:4}}>
+    <div style={{display:'flex',alignItems:'center',gap:8,padding:'9px 12px',background:alloc.confirmed?'rgba(34,197,94,0.06)':'rgba(255,255,255,0.025)',border:`1px solid ${alloc.confirmed?'rgba(34,197,94,0.25)':'rgba(255,255,255,0.07)'}`,borderLeft:`3px solid ${alloc.confirmed?'#22c55e':accentColor}`,borderRadius:8,marginBottom:4}}>
       <div style={{flex:1,minWidth:0}}>
         <div style={{fontSize:14,fontWeight:600,color:TEXT,wordBreak:'break-word',lineHeight:1.3}}>{alloc.manager}</div>
         <div style={{fontSize:12,color:DIM,marginTop:2,wordBreak:'break-word'}}>{alloc.dept}{alloc.notes?` · ${alloc.notes}`:''}</div>
       </div>
       <div style={{fontFamily:"'Barlow Condensed'",fontSize:24,fontWeight:900,color:alloc.confirmed?'#22c55e':accentColor,minWidth:28,textAlign:'right',flexShrink:0}}>{alloc.qty}</div>
-      <div style={{display:'flex',gap:4,flexShrink:0}}>
-        <button onClick={onToggle} style={{background:alloc.confirmed?'rgba(34,197,94,0.15)':'rgba(255,255,255,0.05)',color:alloc.confirmed?'#22c55e':DIM,fontSize:11,fontWeight:700,padding:'4px 10px',borderRadius:5,border:`1px solid ${alloc.confirmed?'rgba(34,197,94,0.3)':'rgba(255,255,255,0.08)'}`,cursor:'pointer',whiteSpace:'nowrap'}}>{alloc.confirmed?'✓ Confirmed':'Confirm'}</button>
-        <button onClick={()=>setEditing(true)} style={{background:'rgba(29,111,164,0.14)',color:'#4da6e8',fontSize:11,fontWeight:600,padding:'4px 10px',borderRadius:5,border:'1px solid rgba(29,111,164,0.25)',cursor:'pointer'}}>Edit</button>
-        <button onClick={onDelete} style={{background:'rgba(239,68,68,0.10)',color:'#ef4444',fontSize:11,padding:'4px 10px',borderRadius:5,fontWeight:700,border:'1px solid rgba(239,68,68,0.22)',cursor:'pointer'}}>✕</button>
+      <div style={{display:'flex',gap:3,flexShrink:0,flexWrap:'wrap',justifyContent:'flex-end'}}>
+        {alloc._ctx?.title&&<button onClick={sendWA} title="Send WhatsApp with ticket details" style={{background:'rgba(37,211,102,0.12)',color:'#25D366',fontSize:11,fontWeight:700,padding:'4px 8px',borderRadius:5,border:'1px solid rgba(37,211,102,0.25)',cursor:'pointer'}}>📱</button>}
+        <button onClick={onToggle} style={{background:alloc.confirmed?'rgba(34,197,94,0.15)':'rgba(255,255,255,0.05)',color:alloc.confirmed?'#22c55e':DIM,fontSize:11,fontWeight:700,padding:'4px 8px',borderRadius:5,border:`1px solid ${alloc.confirmed?'rgba(34,197,94,0.3)':'rgba(255,255,255,0.08)'}`,cursor:'pointer',whiteSpace:'nowrap'}}>{alloc.confirmed?'✓':'Confirm'}</button>
+        <button onClick={()=>setEditing(true)} style={{background:'rgba(29,111,164,0.14)',color:'#4da6e8',fontSize:11,fontWeight:600,padding:'4px 8px',borderRadius:5,border:'1px solid rgba(29,111,164,0.25)',cursor:'pointer'}}>Edit</button>
+        <button onClick={onDelete} style={{background:'rgba(239,68,68,0.10)',color:'#ef4444',fontSize:11,padding:'4px 8px',borderRadius:5,fontWeight:700,border:'1px solid rgba(239,68,68,0.22)',cursor:'pointer'}}>✕</button>
       </div>
     </div>
   );
 }
 
-/* ── Category section ──────────────────────────────────────────── */
+/* ── Category section ────────────────────────────────────────────── */
 function CatSection({cat,data,gameId,onSetTotal,onAdd,onToggleConfirm,onDeleteAlloc,onEditAlloc,customLabel,onRenameLabel,onHide}){
   const total=parseInt(data.total)||0,allocated=getAlloc(data),unassigned=total-allocated;
   const pct=total>0?Math.min(100,(allocated/total)*100):0;
   return(
-    <div style={{background:'rgba(8,17,26,0.55)',backdropFilter:'blur(10px)',WebkitBackdropFilter:'blur(10px)',border:`1px solid ${unassigned>0&&total>0?cat.color+'44':FROST_BORDER}`,borderLeft:`3px solid ${cat.color}`,borderRadius:10,padding:'12px 14px',boxShadow:'inset 0 1px 0 rgba(255,255,255,0.04)'}}>
+    <div style={{background:'rgba(8,17,32,0.55)',backdropFilter:'blur(10px)',WebkitBackdropFilter:'blur(10px)',border:`1px solid ${unassigned>0&&total>0?cat.color+'44':FROST_BORDER}`,borderLeft:`3px solid ${cat.color}`,borderRadius:10,padding:'12px 14px',boxShadow:'inset 0 1px 0 rgba(255,255,255,0.04)'}}>
       <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:10}}>
         <div style={{display:'flex',alignItems:'center',gap:6,flex:1}}>
           <span style={{fontSize:13}}>{cat.icon}</span>
@@ -224,7 +263,7 @@ function CatSection({cat,data,gameId,onSetTotal,onAdd,onToggleConfirm,onDeleteAl
   );
 }
 
-/* ── Edit field ────────────────────────────────────────────────── */
+/* ── Edit field ──────────────────────────────────────────────────── */
 function EditField({value,onSave,style={},inputStyle={}}){
   const [editing,setEditing]=useState(false);
   const [val,setVal]=useState(value);
@@ -233,10 +272,10 @@ function EditField({value,onSave,style={},inputStyle={}}){
     onBlur={()=>{onSave(val);setEditing(false);}}
     onKeyDown={e=>{if(e.key==='Enter'){onSave(val);setEditing(false);}}}
     onClick={e=>e.stopPropagation()}
-    style={{background:'#1f2430',border:'1px solid #555',color:'#e6edf3',borderRadius:5,padding:'2px 8px',fontSize:'inherit',fontWeight:'inherit',...inputStyle}}/>;
+    style={{background:'rgba(255,255,255,0.06)',border:'1px solid rgba(255,255,255,0.2)',color:'#e9eef7',borderRadius:5,padding:'2px 8px',fontSize:'inherit',fontWeight:'inherit',...inputStyle}}/>;
 }
 
-/* ── Game card ─────────────────────────────────────────────────── */
+/* ── Game card ───────────────────────────────────────────────────── */
 function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDeleteAlloc,onDelete,onUpdateType,onUpdateField,onEditAlloc,onUpdateCatMeta,onAddCustomCat,onUpdateCustomCat,onDeleteCustomCat,onDeleteCustomCatAlloc,onEditCustomCatAlloc,setModal}){
   const [editingType,setEditingType]=useState(false);
   const [typeVal,setTypeVal]=useState(game.type||'');
@@ -253,17 +292,15 @@ function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDel
   const borderColor=isComplete?'#22c55e':urgent?'#ef4444':isRGR?ORANGE:past?'rgba(33,38,45,0.6)':BORDER;
   const isScotland=game.match?.toLowerCase().includes('scotland');
   return(
-    <div style={{...FROST,background:isRGR?'rgba(28,20,9,0.68)':'rgba(22,27,34,0.60)',border:`1px solid ${borderColor}`,borderLeft:`3px solid ${borderColor}`,borderRadius:12,overflow:'hidden',opacity:isComplete?0.72:past?0.62:1,boxShadow:isRGR&&!past?`0 0 22px ${ORANGE}44,0 4px 24px rgba(0,0,0,0.3)`:'0 4px 24px rgba(0,0,0,0.25)',position:'relative'}}>
-      {/* Completed overlay */}
+    <div style={{...FROST,background:isRGR?'rgba(28,16,5,0.72)':'rgba(255,255,255,0.040)',border:`1px solid ${borderColor}`,borderLeft:`3px solid ${borderColor}`,borderRadius:12,overflow:'hidden',opacity:isComplete?0.76:past?0.65:1,boxShadow:isRGR&&!past?`0 0 24px ${ORANGE}44,0 4px 28px rgba(0,0,0,0.3)`:'0 4px 24px rgba(0,0,0,0.22)',position:'relative'}}>
       {isComplete&&(
         <div style={{position:'absolute',inset:0,zIndex:5,pointerEvents:'none',display:'flex',alignItems:'center',justifyContent:'center'}}>
-          <div style={{position:'absolute',left:0,right:0,top:'50%',height:2,background:'#22c55e66'}}/>
+          <div style={{position:'absolute',left:0,right:0,top:'50%',height:2,background:'#22c55e55'}}/>
           <div style={{background:'#22c55e',color:'#fff',fontFamily:"'Barlow Condensed'",fontSize:14,fontWeight:900,padding:'4px 16px',borderRadius:30,letterSpacing:1,zIndex:6,boxShadow:'0 2px 8px rgba(0,0,0,0.4)'}}>✓ ALL TICKETS ASSIGNED</div>
         </div>
       )}
       <div onClick={onToggle} style={{display:'flex',alignItems:'flex-start',padding:'14px 18px',cursor:'pointer',gap:14}}>
         <div style={{flex:1,minWidth:0}}>
-          {/* Title row */}
           <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap',marginBottom:4}}>
             <EditField value={game.match} onSave={v=>onUpdateField(game.id,'match',v)}
               style={{fontFamily:"'Barlow Condensed'",fontSize:22,fontWeight:800,color:isRGR?ORANGE:TEXT,textDecoration:isComplete?'line-through':'none',lineHeight:1.1}}
@@ -272,7 +309,6 @@ function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDel
             {urgent&&<span style={{background:'rgba(239,68,68,0.15)',color:'#ef4444',fontSize:10,padding:'2px 8px',borderRadius:4,fontWeight:800,border:'1px solid rgba(239,68,68,0.3)',letterSpacing:0.6}}>URGENT</span>}
             {past&&!isComplete&&<span style={{background:'rgba(55,65,81,0.3)',color:'#6b7280',fontSize:10,padding:'2px 8px',borderRadius:4,fontWeight:700}}>PAST</span>}
           </div>
-          {/* Type pill */}
           <div style={{marginBottom:7}}>
             {editingType
               ?<input autoFocus value={typeVal} onChange={e=>setTypeVal(e.target.value)}
@@ -284,20 +320,17 @@ function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDel
                   style={{background:ts.bg,color:ts.color,fontSize:11,padding:'3px 12px',borderRadius:16,fontWeight:800,cursor:'text',border:`1px solid ${ts.color}44`,letterSpacing:0.8,textTransform:'uppercase',display:'inline-block'}}
                   title="Click to edit">{game.type}</span>}
           </div>
-          {/* Meta: date · venue */}
           <div style={{fontSize:13,color:DIM,display:'flex',alignItems:'center',gap:5,flexWrap:'wrap',marginBottom:6}}>
             <input type="date" value={game.date} onClick={e=>e.stopPropagation()} onChange={e=>{e.stopPropagation();if(e.target.value&&e.target.value.length===10)onUpdateField(game.id,'date',e.target.value);}}
               style={{background:'transparent',border:'none',color:DIM,fontSize:13,cursor:'pointer',outline:'none',padding:0}}/>
             <span style={{color:'rgba(255,255,255,0.15)'}}>·</span>
             <EditField value={game.location} onSave={v=>onUpdateField(game.id,'location',v)} style={{color:DIM,fontSize:13}} inputStyle={{fontSize:13,width:220}}/>
           </div>
-          {/* Assignment status pill */}
           <div style={{display:'flex',alignItems:'center',gap:6,marginBottom:8}}>
             <span style={{fontSize:12,fontWeight:700,color:isComplete?'#22c55e':totalTix>0&&hasUnassigned?'#f59e0b':totalTix>0?'#22c55e':DIM,background:isComplete?'rgba(34,197,94,0.1)':totalTix>0&&hasUnassigned?'rgba(245,158,11,0.1)':totalTix>0?'rgba(34,197,94,0.1)':'rgba(255,255,255,0.05)',border:`1px solid ${isComplete?'rgba(34,197,94,0.25)':totalTix>0&&hasUnassigned?'rgba(245,158,11,0.25)':totalTix>0?'rgba(34,197,94,0.25)':'rgba(255,255,255,0.08)'}`,borderRadius:16,padding:'3px 10px',letterSpacing:0.3}}>
               {totalAlloc}/{totalTix} assigned{totalTix>0&&hasUnassigned?` · ${totalTix-totalAlloc} left`:isComplete?' ✓':''}
             </span>
           </div>
-          {/* Category mini-pills */}
           <div style={{display:'flex',flexWrap:'wrap',gap:5}}>
             {CATS.map(cat=>{
               const cd=game.categories[cat.id],tot=parseInt(cd.total)||0,alloc=getAlloc(cd),unassigned=tot-alloc;
@@ -308,7 +341,6 @@ function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDel
               </span>);
             })}
           </div>
-          {/* Alloc names – collapsed summary */}
           {CATS.some(c=>(game.categories[c.id].allocations||[]).length>0)&&(
             <div style={{marginTop:9,paddingTop:8,borderTop:'1px solid rgba(255,255,255,0.06)'}}>
               {CATS.map(cat=>{
@@ -322,7 +354,6 @@ function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDel
             </div>
           )}
         </div>
-        {/* Right column – days badge */}
         <div style={{textAlign:'center',minWidth:76,flexShrink:0,display:'flex',flexDirection:'column',alignItems:'center',gap:6}}>
           {!past
             ?<div style={{background:dayColor+'14',border:`1px solid ${dayColor}44`,borderRadius:10,padding:'8px 10px',textAlign:'center',minWidth:60}}>
@@ -342,9 +373,7 @@ function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDel
           <div style={{color:'rgba(107,114,128,0.5)',fontSize:13}}>{expanded?'▲':'▼'}</div>
         </div>
       </div>
-      {/* Progress bar */}
       <div style={{height:2,background:'rgba(255,255,255,0.05)'}}><div style={{height:'100%',width:`${pct}%`,background:isComplete?'#22c55e':hasUnassigned&&totalTix>0?'#f59e0b':'#22c55e',transition:'width 0.4s'}}/></div>
-      {/* Expanded section */}
       {expanded&&(
         <div style={{padding:'16px 18px',borderTop:`1px solid ${BORDER}`}}>
           <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))',gap:12}}>
@@ -356,7 +385,6 @@ function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDel
                 onRenameLabel={(val)=>onUpdateCatMeta(game.id,cat.id,'label',val)}
                 onHide={()=>onUpdateCatMeta(game.id,cat.id,'hidden',true)}/>
             ))}
-            {/* Custom categories */}
             {(game.customCats||[]).map(cc=>(
               <CustomCatSection key={cc.id} cc={cc}
                 onRename={v=>onUpdateCustomCat(game.id,cc.id,'label',v)}
@@ -367,7 +395,6 @@ function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDel
                 onDeleteAlloc={aId=>onDeleteCustomCatAlloc&&onDeleteCustomCatAlloc(game.id,cc.id,aId)}
                 onEditAlloc={(aId,form)=>onEditCustomCatAlloc&&onEditCustomCatAlloc(game.id,cc.id,aId,form)}/>
             ))}
-            {/* Hidden cats */}
             {CATS.filter(c=>(game.catMeta||{})[c.id]?.hidden).map(cat=>(
               <div key={cat.id} style={{background:'rgba(8,17,26,0.40)',border:'1px dashed rgba(255,255,255,0.09)',borderRadius:10,padding:'12px 14px',display:'flex',alignItems:'center',gap:8,opacity:0.5}}>
                 <span style={{fontSize:12,color:DIM}}>{cat.icon} {(game.catMeta||{})[cat.id]?.label||cat.label} (hidden)</span>
@@ -378,8 +405,7 @@ function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDel
           <div style={{marginTop:12,display:'flex',justifyContent:'flex-start'}}>
             <button onClick={()=>onAddCustomCat(game.id)} style={{background:GOLD+'22',color:GOLD,fontSize:12,fontWeight:700,padding:'6px 14px',borderRadius:16,border:`1px solid ${GOLD}44`,cursor:'pointer'}}>+ Add Custom Category</button>
           </div>
-          {/* Allocation summary */}
-          <div style={{marginTop:14,background:'rgba(8,17,26,0.50)',backdropFilter:'blur(10px)',WebkitBackdropFilter:'blur(10px)',borderRadius:10,padding:'12px 16px',border:`1px solid ${FROST_BORDER}`}}>
+          <div style={{marginTop:14,background:'rgba(8,17,32,0.50)',backdropFilter:'blur(10px)',WebkitBackdropFilter:'blur(10px)',borderRadius:10,padding:'12px 16px',border:`1px solid ${FROST_BORDER}`}}>
             <div style={{fontSize:10,color:DIM,marginBottom:10,textTransform:'uppercase',letterSpacing:1,fontWeight:700}}>Allocation Summary</div>
             <div style={{display:'flex',flexWrap:'wrap',gap:8}}>
               {CATS.map(cat=>{
@@ -408,7 +434,7 @@ function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDel
   );
 }
 
-/* ── Custom cat section ────────────────────────────────────────── */
+/* ── Custom cat section ──────────────────────────────────────────── */
 function CustomCatSection({cc,onRename,onDelete,onUpdateTotal,onAddAlloc,onToggleConfirm,onDeleteAlloc,onEditAlloc}){
   const color=cc.color||'#9333ea';
   const total=parseInt(cc.total)||0;
@@ -416,7 +442,7 @@ function CustomCatSection({cc,onRename,onDelete,onUpdateTotal,onAddAlloc,onToggl
   const unassigned=total-allocated;
   const pct=total>0?Math.min(100,(allocated/total)*100):0;
   return(
-    <div style={{background:'rgba(8,17,26,0.55)',backdropFilter:'blur(10px)',WebkitBackdropFilter:'blur(10px)',border:`1px solid ${unassigned>0&&total>0?color+'44':FROST_BORDER}`,borderLeft:`3px solid ${color}`,borderRadius:10,padding:'12px 14px',boxShadow:'inset 0 1px 0 rgba(255,255,255,0.04)'}}>
+    <div style={{background:'rgba(8,17,32,0.55)',backdropFilter:'blur(10px)',WebkitBackdropFilter:'blur(10px)',border:`1px solid ${unassigned>0&&total>0?color+'44':FROST_BORDER}`,borderLeft:`3px solid ${color}`,borderRadius:10,padding:'12px 14px',boxShadow:'inset 0 1px 0 rgba(255,255,255,0.04)'}}>
       <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:10}}>
         <EditField value={cc.label} onSave={onRename}
           style={{fontSize:12,fontWeight:700,color,textTransform:'uppercase',letterSpacing:0.6}}
@@ -447,7 +473,7 @@ function CustomCatSection({cc,onRename,onDelete,onUpdateTotal,onAddAlloc,onToggl
   );
 }
 
-/* ── Event card ────────────────────────────────────────────────── */
+/* ── Event card ──────────────────────────────────────────────────── */
 function EventCard({event,expanded,onToggle,onUpdateTotal,onAdd,onToggleConfirm,onDeleteAlloc,onDelete,onUpdateType,onUpdateField,onAddCustomCat,onUpdateCustomCat,onDeleteCustomCat,onAddCustomCatAlloc,onToggleCustomCatAlloc,onDeleteCustomCatAlloc,onEditCustomCatAlloc}){
   const [editingType,setEditingType]=useState(false);
   const [typeVal,setTypeVal]=useState(event.type||'');
@@ -458,7 +484,7 @@ function EventCard({event,expanded,onToggle,onUpdateTotal,onAdd,onToggleConfirm,
   const emoji=event.type?.toLowerCase().includes('golf')?'⛳':event.type?.toLowerCase().includes('rugby')?'🌍':'⭐';
   const ts=getTypeStyle(event.type);
   return(
-    <div style={{...FROST,border:`1px solid ${urgent?'rgba(239,68,68,0.5)':past?'rgba(33,38,45,0.5)':FROST_BORDER}`,borderLeft:`3px solid ${urgent?'#ef4444':past?'rgba(255,255,255,0.1)':GOLD}`,borderRadius:12,overflow:'hidden',opacity:past?0.62:1}}>
+    <div style={{...FROST,border:`1px solid ${urgent?'rgba(239,68,68,0.5)':past?'rgba(33,38,45,0.5)':FROST_BORDER}`,borderLeft:`3px solid ${urgent?'#ef4444':past?'rgba(255,255,255,0.1)':GOLD}`,borderRadius:12,overflow:'hidden',opacity:past?0.65:1}}>
       <div onClick={onToggle} style={{display:'flex',alignItems:'center',padding:'14px 18px',cursor:'pointer',gap:14}}>
         <span style={{fontSize:24,flexShrink:0}}>{emoji}</span>
         <div style={{flex:1,minWidth:0}}>
@@ -541,7 +567,7 @@ function EventCard({event,expanded,onToggle,onUpdateTotal,onAdd,onToggleConfirm,
   );
 }
 
-/* ── Inline form ───────────────────────────────────────────────── */
+/* ── Inline form ─────────────────────────────────────────────────── */
 function InlineForm({fields,onSave,onCancel,title,accent}){
   const [form,setForm]=useState(Object.fromEntries(fields.map(f=>[f.key,f.default||''])));
   const ac=accent||GRN;
@@ -570,12 +596,351 @@ function InlineForm({fields,onSave,onCancel,title,accent}){
   );
 }
 
-/* ── App ───────────────────────────────────────────────────────── */
+/* ── Landing Page ────────────────────────────────────────────────── */
+function LandingPage({allYearsRef,onEnterYear,saveStatus,ghToken,onSetupToken}){
+  const yearStats=useMemo(()=>SUPPORTED_YEARS.map(yr=>{
+    const yd=allYearsRef.current[yr]||EMPTY_YEAR;
+    const games=yd.games||[];
+    const events=yd.events||[];
+    const viewing=yd.viewing||[];
+    const totalTix=games.reduce((s,g)=>s+CATS.reduce((ss,c)=>ss+(parseInt(g.categories?.[c.id]?.total)||0),0),0);
+    const totalAlloc=games.reduce((s,g)=>s+CATS.reduce((ss,c)=>ss+getAlloc(g.categories?.[c.id]||{}),0),0);
+    const upcoming=games.filter(g=>daysUntil(g.date)>=0);
+    const urgent7=games.filter(g=>{const d=daysUntil(g.date);return d>=0&&d<=7&&CATS.some(c=>(parseInt(g.categories?.[c.id]?.total)||0)>getAlloc(g.categories?.[c.id]||{}));});
+    const nextGame=[...upcoming].sort((a,b)=>new Date(a.date)-new Date(b.date))[0];
+    const confirmed=games.reduce((s,g)=>s+CATS.reduce((ss,c)=>ss+(g.categories?.[c.id]?.allocations||[]).filter(a=>a.confirmed).reduce((sss,a)=>sss+(parseInt(a.qty)||0),0),0),0);
+    return{yr,totalTix,totalAlloc,confirmed,gameCount:games.length,eventCount:events.length,bokCount:viewing.length,upcomingCount:upcoming.length,urgentCount:urgent7.length,nextGame};
+  }),[]);
+
+  // Pending alerts: items within 7 days with unconfirmed allocations
+  const pendingAlerts=useMemo(()=>{
+    const alerts=[];
+    SUPPORTED_YEARS.forEach(yr=>{
+      const yd=allYearsRef.current[yr]||EMPTY_YEAR;
+      (yd.games||[]).forEach(g=>{
+        const d=daysUntil(g.date);
+        if(d>=0&&d<=7){
+          const unconfirmed=CATS.reduce((s,c)=>{
+            const allocs=(g.categories?.[c.id]?.allocations||[]).filter(a=>!a.confirmed&&parseInt(a.qty)>0);
+            return s+allocs.length;
+          },0);
+          if(unconfirmed>0) alerts.push({type:'game',yr,title:g.match,date:g.date,days:d,count:unconfirmed});
+        }
+      });
+      (yd.events||[]).forEach(e=>{
+        const d=daysUntil(e.date);
+        if(d>=0&&d<=7){
+          const unconfirmed=(e.allocations||[]).filter(a=>!a.confirmed).length;
+          if(unconfirmed>0) alerts.push({type:'event',yr,title:e.name,date:e.date,days:d,count:unconfirmed});
+        }
+      });
+    });
+    return alerts.sort((a,b)=>a.days-b.days);
+  },[]);
+
+  return(
+    <div style={{minHeight:'100vh',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:'40px 24px 60px',position:'relative',zIndex:1}}>
+      {/* Hero */}
+      <div style={{textAlign:'center',marginBottom:48,maxWidth:640}}>
+        <div style={{fontSize:72,marginBottom:16,display:'inline-block',animation:'float 4s ease-in-out infinite, glow 3s ease-in-out infinite'}}>🏉</div>
+        <div style={{fontFamily:"'Barlow Condensed'",fontSize:'clamp(38px,8vw,66px)',fontWeight:900,letterSpacing:3,color:'#fff',lineHeight:0.95,marginBottom:14,textShadow:'0 0 60px rgba(0,170,210,0.3)'}}>
+          SPRINGBOK<br/><span style={{color:GRN}}>TICKET</span> TRACKER
+        </div>
+        <div style={{fontSize:13,color:'rgba(255,255,255,0.45)',letterSpacing:2,textTransform:'uppercase',marginBottom:4}}>Hyundai SA · Sponsorship Management</div>
+        <div style={{fontSize:12,color:'rgba(255,255,255,0.25)',letterSpacing:1}}>Ticket Distribution System · 2026 / 2027</div>
+      </div>
+
+      {/* Stats strip */}
+      <div style={{display:'flex',gap:24,marginBottom:44,flexWrap:'wrap',justifyContent:'center'}}>
+        {[
+          {icon:'🎫',val:(yearStats[0].totalTix+yearStats[1].totalTix)||'—',label:'Total Tickets'},
+          {icon:'✅',val:(yearStats[0].totalAlloc+yearStats[1].totalAlloc)||'—',label:'Assigned'},
+          {icon:'📅',val:(yearStats[0].gameCount+yearStats[1].gameCount)||'—',label:'Games'},
+          {icon:'⛳',val:(yearStats[0].eventCount+yearStats[1].eventCount)||'—',label:'Events'},
+        ].map(s=>(
+          <div key={s.label} style={{textAlign:'center'}}>
+            <div style={{fontSize:28,marginBottom:2}}>{s.icon}</div>
+            <div style={{fontFamily:"'Barlow Condensed'",fontSize:32,fontWeight:900,color:TEXT,lineHeight:1}}>{s.val}</div>
+            <div style={{fontSize:11,color:DIM,textTransform:'uppercase',letterSpacing:1,marginTop:2}}>{s.label}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Year cards */}
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(290px,1fr))',gap:18,maxWidth:720,width:'100%',marginBottom:40}}>
+        {yearStats.map(ys=>{
+          const isCurrentOrFuture=ys.yr>=2026;
+          const isDone=ys.yr<new Date().getFullYear()||(ys.yr===new Date().getFullYear()&&ys.yr===2026&&ys.upcomingCount===0);
+          const hasData=ys.totalTix>0||ys.gameCount>0;
+          const color=ys.yr===2026?GRN:CYAN;
+          const pct=ys.totalTix>0?Math.round(ys.totalAlloc/ys.totalTix*100):0;
+          return(
+            <div key={ys.yr} style={{...FROST,border:`1px solid ${color}33`,borderRadius:20,padding:'28px 28px 22px',position:'relative',overflow:'hidden',boxShadow:`0 0 40px ${color}18, 0 8px 32px rgba(0,0,0,0.35)`,cursor:'pointer',transition:'transform 0.18s,box-shadow 0.18s'}}
+              onClick={()=>onEnterYear(ys.yr)}
+              onMouseEnter={e=>{e.currentTarget.style.transform='translateY(-3px)';e.currentTarget.style.boxShadow=`0 0 60px ${color}28, 0 12px 40px rgba(0,0,0,0.4)`;}}
+              onMouseLeave={e=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow=`0 0 40px ${color}18, 0 8px 32px rgba(0,0,0,0.35)`;}}
+            >
+              {/* Background glow accent */}
+              <div style={{position:'absolute',top:-30,right:-30,width:120,height:120,borderRadius:'50%',background:`radial-gradient(circle,${color}22,transparent)`,pointerEvents:'none'}}/>
+              {/* Year + status */}
+              <div style={{display:'flex',alignItems:'flex-start',justifyContent:'space-between',marginBottom:18}}>
+                <div>
+                  <div style={{fontFamily:"'Barlow Condensed'",fontSize:58,fontWeight:900,color:color,lineHeight:0.9,letterSpacing:1}}>{ys.yr}</div>
+                  <div style={{fontSize:11,fontWeight:800,letterSpacing:1.5,textTransform:'uppercase',color:color,marginTop:4,opacity:0.85}}>
+                    {ys.yr===2026?'✓ 2026 SEASON DONE':'→ 2027 SEASON'}
+                  </div>
+                </div>
+                <div style={{textAlign:'right'}}>
+                  {ys.urgentCount>0&&(
+                    <div style={{background:'rgba(239,68,68,0.15)',border:'1px solid rgba(239,68,68,0.4)',borderRadius:8,padding:'4px 10px',fontSize:11,fontWeight:800,color:'#ef4444',animation:'nudge-ring 1.5s ease-in-out infinite',marginBottom:6}}>
+                      ⚠ {ys.urgentCount} URGENT
+                    </div>
+                  )}
+                  {ys.nextGame&&(
+                    <div style={{fontSize:11,color:DIM,textAlign:'right'}}>
+                      <div style={{color:GOLD,fontWeight:700}}>Next up</div>
+                      <div style={{fontSize:10,marginTop:1}}>{fmtShort(ys.nextGame.date)}</div>
+                    </div>
+                  )}
+                </div>
+              </div>
+              {/* Mini stats */}
+              <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:8,marginBottom:18}}>
+                {[
+                  {icon:'🏉',label:'Games',val:ys.gameCount},
+                  {icon:'⭐',label:'Events',val:ys.eventCount},
+                  {icon:'📺',label:'BokTowns',val:ys.bokCount},
+                ].map(s=>(
+                  <div key={s.label} style={{background:'rgba(255,255,255,0.04)',border:`1px solid ${FROST_BORDER}`,borderRadius:10,padding:'8px 10px',textAlign:'center'}}>
+                    <div style={{fontSize:16,marginBottom:2}}>{s.icon}</div>
+                    <div style={{fontFamily:"'Barlow Condensed'",fontSize:22,fontWeight:900,color:TEXT,lineHeight:1}}>{s.val}</div>
+                    <div style={{fontSize:9,color:DIM,textTransform:'uppercase',letterSpacing:0.8,marginTop:1}}>{s.label}</div>
+                  </div>
+                ))}
+              </div>
+              {/* Ticket progress */}
+              {ys.totalTix>0&&(
+                <div style={{marginBottom:16}}>
+                  <div style={{display:'flex',justifyContent:'space-between',marginBottom:5}}>
+                    <span style={{fontSize:11,color:DIM}}>Tickets assigned</span>
+                    <span style={{fontSize:11,fontWeight:700,color:pct===100?'#22c55e':GOLD}}>{ys.totalAlloc}/{ys.totalTix} · {pct}%</span>
+                  </div>
+                  <div style={{height:4,background:'rgba(255,255,255,0.08)',borderRadius:4,overflow:'hidden'}}>
+                    <div style={{height:'100%',width:`${pct}%`,background:`linear-gradient(90deg,${color},${pct===100?'#22c55e':color}cc)`,borderRadius:4,transition:'width 0.6s'}}/>
+                  </div>
+                </div>
+              )}
+              {/* CTA */}
+              <button style={{width:'100%',background:`linear-gradient(135deg,${color},${color}cc)`,color:'#fff',fontFamily:"'Barlow Condensed'",fontSize:15,fontWeight:900,letterSpacing:1.5,padding:'12px 20px',borderRadius:10,border:'none',cursor:'pointer',textTransform:'uppercase',display:'flex',alignItems:'center',justifyContent:'center',gap:8,boxShadow:`0 4px 16px ${color}44`}}>
+                {ys.yr===2026?'📂 Review 2026 Season':'🚀 Open 2027 Season'}
+                <span style={{fontSize:16}}>→</span>
+              </button>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Pending alerts */}
+      {pendingAlerts.length>0&&(
+        <div style={{...FROST,border:'1px solid rgba(239,68,68,0.35)',borderLeft:'3px solid #ef4444',borderRadius:14,padding:'16px 22px',maxWidth:720,width:'100%',marginBottom:28,animation:'nudge-ring 2s ease-in-out infinite'}}>
+          <div style={{fontSize:12,fontWeight:800,color:'#ef4444',textTransform:'uppercase',letterSpacing:1,marginBottom:12}}>⚠ {pendingAlerts.length} Item{pendingAlerts.length>1?'s':''} Need Confirmation · Within 7 Days</div>
+          {pendingAlerts.map((a,i)=>(
+            <div key={i} style={{display:'flex',alignItems:'center',gap:12,padding:'8px 0',borderTop:i>0?`1px solid ${BORDER}`:'none'}}>
+              <div style={{background:'rgba(239,68,68,0.15)',color:'#ef4444',fontFamily:"'Barlow Condensed'",fontSize:22,fontWeight:900,minWidth:40,textAlign:'center',borderRadius:6,padding:'2px 6px'}}>{a.days}D</div>
+              <div style={{flex:1,minWidth:0}}>
+                <div style={{fontSize:13,fontWeight:600,color:TEXT,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{a.title}</div>
+                <div style={{fontSize:11,color:DIM}}>{fmtDate(a.date)} · {a.count} unconfirmed allocation{a.count>1?'s':''} · {a.yr}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Status + token */}
+      <div style={{display:'flex',alignItems:'center',gap:12,opacity:0.6}}>
+        {saveStatus&&<span style={{fontSize:11,color:saveStatus.includes('✓')?'#22c55e':DIM}}>{saveStatus}</span>}
+        {!ghToken&&<button onClick={onSetupToken} style={{background:'rgba(255,255,255,0.08)',border:`1px solid ${BORDER}`,color:DIM,fontSize:12,padding:'5px 12px',cursor:'pointer'}}>🔑 Set up sync</button>}
+      </div>
+    </div>
+  );
+}
+
+/* ── Recipient Directory ─────────────────────────────────────────── */
+function RecipientTab({recipients,onAdd,onDelete,onEdit}){
+  const [form,setForm]=useState({name:'',dept:'',company:''});
+  const [adding,setAdding]=useState(false);
+  const [editId,setEditId]=useState(null);
+  const [editForm,setEditForm]=useState({});
+  const sorted=[...recipients].sort((a,b)=>a.name.localeCompare(b.name));
+  return(
+    <div>
+      <SectionDivider label="Recipient Directory" count={recipients.length} color={CYAN}
+        actions={[<button key="add" onClick={()=>setAdding(true)} style={{background:CYAN+'22',color:CYAN,fontWeight:700,fontSize:12,padding:'6px 14px',borderRadius:7,border:`1px solid ${CYAN}44`,cursor:'pointer'}}>+ Add Person</button>]}/>
+      <div style={{...FROST,border:`1px solid ${FROST_BORDER}`,borderRadius:12,padding:'14px 18px',marginBottom:18,fontSize:13,color:DIM,lineHeight:1.6}}>
+        Your recipient directory. Add everyone who regularly receives tickets — then pick them from the list when allocating instead of retyping. Changes here are saved across all years.
+      </div>
+      {adding&&(
+        <div style={{...FROST,border:`1px solid ${CYAN}33`,borderLeft:`3px solid ${CYAN}`,borderRadius:12,padding:'18px 20px',marginBottom:16}}>
+          <div style={{fontFamily:"'Barlow Condensed'",fontSize:15,fontWeight:800,color:CYAN,marginBottom:12,letterSpacing:0.8}}>NEW RECIPIENT</div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:10,marginBottom:14}}>
+            {[{label:'Full Name',key:'name',placeholder:'e.g. Sarah Dlamini'},{label:'Department / Role',key:'dept',placeholder:'e.g. Fleet Manager'},{label:'Company / Dealership',key:'company',placeholder:'e.g. Hyundai Sandton'}].map(f=>(
+              <div key={f.key}>
+                <div style={{fontSize:10,color:DIM,marginBottom:4,textTransform:'uppercase',letterSpacing:0.8}}>{f.label}</div>
+                <input value={form[f.key]} onChange={e=>setForm(x=>({...x,[f.key]:e.target.value}))} placeholder={f.placeholder}
+                  style={{width:'100%',background:BG,border:`1px solid ${BORDER}`,color:TEXT,borderRadius:7,padding:'7px 10px',fontSize:13}}/>
+              </div>
+            ))}
+          </div>
+          <div style={{display:'flex',gap:8}}>
+            <button onClick={()=>{if(form.name){onAdd({id:uid(),...form});setForm({name:'',dept:'',company:''});setAdding(false);}}} style={{background:CYAN,color:'#fff',fontWeight:700,fontSize:13,padding:'7px 20px',borderRadius:7,border:'none',cursor:'pointer'}}>Save</button>
+            <button onClick={()=>setAdding(false)} style={{background:'rgba(255,255,255,0.05)',color:DIM,fontSize:13,padding:'7px 16px',borderRadius:7,border:`1px solid ${BORDER}`,cursor:'pointer'}}>Cancel</button>
+          </div>
+        </div>
+      )}
+      {sorted.length===0&&!adding&&(
+        <div style={{textAlign:'center',color:DIM,padding:'56px 0'}}>
+          <div style={{fontSize:36,marginBottom:12,opacity:0.5}}>👥</div>
+          <div style={{fontSize:14,fontWeight:600}}>No recipients yet — add your first person above</div>
+        </div>
+      )}
+      <div style={{display:'flex',flexDirection:'column',gap:8}}>
+        {sorted.map(r=>{
+          if(editId===r.id) return(
+            <div key={r.id} style={{...FROST,border:`1px solid ${CYAN}33`,borderLeft:`3px solid ${CYAN}`,borderRadius:10,padding:'12px 16px'}}>
+              <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))',gap:8,marginBottom:10}}>
+                {[{label:'Name',key:'name'},{label:'Department',key:'dept'},{label:'Company',key:'company'}].map(f=>(
+                  <div key={f.key}>
+                    <div style={{fontSize:10,color:DIM,marginBottom:3,textTransform:'uppercase'}}>{f.label}</div>
+                    <input value={editForm[f.key]||''} onChange={e=>setEditForm(x=>({...x,[f.key]:e.target.value}))}
+                      style={{width:'100%',background:BG,border:`1px solid ${BORDER}`,color:TEXT,borderRadius:5,padding:'5px 8px',fontSize:13}}/>
+                  </div>
+                ))}
+              </div>
+              <div style={{display:'flex',gap:8}}>
+                <button onClick={()=>{onEdit(r.id,editForm);setEditId(null);}} style={{background:CYAN,color:'#fff',fontWeight:700,fontSize:12,padding:'5px 14px',borderRadius:6,border:'none',cursor:'pointer'}}>Save</button>
+                <button onClick={()=>setEditId(null)} style={{background:CARD,color:DIM,fontSize:12,padding:'5px 12px',borderRadius:6,border:`1px solid ${BORDER}`,cursor:'pointer'}}>Cancel</button>
+              </div>
+            </div>
+          );
+          return(
+            <div key={r.id} style={{...FROST,border:`1px solid ${FROST_BORDER}`,borderRadius:10,padding:'12px 16px',display:'flex',alignItems:'center',gap:12}}>
+              <div style={{width:38,height:38,borderRadius:'50%',background:`linear-gradient(135deg,${CYAN}44,${CYAN}22)`,color:CYAN,display:'flex',alignItems:'center',justifyContent:'center',fontSize:15,fontWeight:700,flexShrink:0}}>{r.name[0]}</div>
+              <div style={{flex:1,minWidth:0}}>
+                <div style={{fontSize:14,fontWeight:600,color:TEXT}}>{r.name}</div>
+                <div style={{fontSize:12,color:DIM}}>{r.dept}{r.company?` · ${r.company}`:''}</div>
+              </div>
+              <div style={{display:'flex',gap:6,flexShrink:0}}>
+                <button onClick={()=>{setEditId(r.id);setEditForm({name:r.name,dept:r.dept,company:r.company||''});}} style={{background:'rgba(29,111,164,0.14)',color:'#4da6e8',fontSize:11,padding:'4px 10px',borderRadius:5,border:'1px solid rgba(29,111,164,0.25)',cursor:'pointer'}}>Edit</button>
+                <button onClick={()=>{if(window.confirm(`Remove ${r.name} from directory?`))onDelete(r.id);}} style={{background:'rgba(239,68,68,0.10)',color:'#ef4444',fontSize:11,padding:'4px 10px',borderRadius:5,border:'1px solid rgba(239,68,68,0.22)',cursor:'pointer'}}>✕</button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ── Scorecard ───────────────────────────────────────────────────── */
+function Scorecard({data,yr}){
+  const games=data.games||[];
+  const events=data.events||[];
+  const viewing=data.viewing||[];
+  const totalTix=games.reduce((s,g)=>s+CATS.reduce((ss,c)=>ss+(parseInt(g.categories?.[c.id]?.total)||0),0),0);
+  const totalAlloc=games.reduce((s,g)=>s+CATS.reduce((ss,c)=>ss+getAlloc(g.categories?.[c.id]||{}),0),0);
+  const totalConfirmed=games.reduce((s,g)=>s+CATS.reduce((ss,c)=>ss+(g.categories?.[c.id]?.allocations||[]).filter(a=>a.confirmed).reduce((sss,a)=>sss+(parseInt(a.qty)||0),0),0),0);
+  const catBreakdown=CATS.map(cat=>{
+    const tot=games.reduce((s,g)=>s+(parseInt(g.categories?.[cat.id]?.total)||0),0);
+    const alloc=games.reduce((s,g)=>s+getAlloc(g.categories?.[cat.id]||{}),0);
+    const conf=games.reduce((s,g)=>s+(g.categories?.[cat.id]?.allocations||[]).filter(a=>a.confirmed).reduce((ss,a)=>ss+(parseInt(a.qty)||0),0),0);
+    return{...cat,tot,alloc,conf,unassigned:tot-alloc,unconfirmed:alloc-conf};
+  });
+  // People breakdown — unique recipients
+  const recipients=new Map();
+  games.forEach(g=>{CATS.forEach(cat=>{(g.categories?.[cat.id]?.allocations||[]).forEach(a=>{if(!recipients.has(a.manager))recipients.set(a.manager,{name:a.manager,dept:a.dept||'',qty:0,confirmed:0});const r=recipients.get(a.manager);r.qty+=(parseInt(a.qty)||0);if(a.confirmed)r.confirmed+=(parseInt(a.qty)||0);});});});
+  const topPeople=[...recipients.values()].sort((a,b)=>b.qty-a.qty).slice(0,8);
+  return(
+    <div>
+      <SectionDivider label={`${yr} Season Scorecard`} color={GRN}/>
+      {/* KPI row */}
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))',gap:12,marginBottom:28}}>
+        {[
+          {label:'Total Tickets',val:totalTix,color:TEXT,sub:'across all games'},
+          {label:'Assigned',val:totalAlloc,color:'#22c55e',sub:`${totalTix>0?Math.round(totalAlloc/totalTix*100):0}% of total`},
+          {label:'Unassigned',val:totalTix-totalAlloc,color:totalTix-totalAlloc>0?'#f59e0b':'#22c55e',sub:'still open'},
+          {label:'Confirmed',val:totalConfirmed,color:CYAN,sub:`${totalAlloc>0?Math.round(totalConfirmed/totalAlloc*100):0}% of assigned`},
+          {label:'Unconfirmed',val:totalAlloc-totalConfirmed,color:totalAlloc-totalConfirmed>0?ORANGE:'#22c55e',sub:'awaiting reply'},
+          {label:'Games Total',val:games.length,color:GOLD,sub:`${events.length} events · ${viewing.length} BokTowns`},
+        ].map(s=>(
+          <div key={s.label} style={{...FROST,border:`1px solid ${FROST_BORDER}`,borderLeft:`3px solid ${s.color}`,borderRadius:12,padding:'14px 18px',overflow:'hidden'}}>
+            <div style={{fontSize:10,color:DIM,textTransform:'uppercase',letterSpacing:1,fontWeight:700,marginBottom:5}}>{s.label}</div>
+            <div style={{fontFamily:"'Barlow Condensed'",fontSize:38,fontWeight:900,color:s.color,lineHeight:1}}>{s.val}</div>
+            <div style={{fontSize:11,color:DIM,marginTop:4}}>{s.sub}</div>
+          </div>
+        ))}
+      </div>
+      {/* Category breakdown */}
+      <SectionDivider label="By Ticket Category" color={DIM}/>
+      <div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:28}}>
+        {catBreakdown.filter(c=>c.tot>0).map(cat=>{
+          const pct=cat.tot>0?Math.round(cat.alloc/cat.tot*100):0;
+          const confPct=cat.alloc>0?Math.round(cat.conf/cat.alloc*100):0;
+          return(
+            <div key={cat.id} style={{...FROST,border:`1px solid ${cat.color}22`,borderLeft:`3px solid ${cat.color}`,borderRadius:10,padding:'14px 18px'}}>
+              <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:10}}>
+                <span style={{fontSize:16}}>{cat.icon}</span>
+                <div style={{flex:1}}>
+                  <div style={{fontSize:13,fontWeight:700,color:cat.color}}>{cat.label}</div>
+                </div>
+                <div style={{display:'flex',gap:16,textAlign:'right'}}>
+                  <div><div style={{fontSize:9,color:DIM,textTransform:'uppercase',letterSpacing:0.8}}>Total</div><div style={{fontFamily:"'Barlow Condensed'",fontSize:22,fontWeight:900,color:TEXT,lineHeight:1}}>{cat.tot}</div></div>
+                  <div><div style={{fontSize:9,color:DIM,textTransform:'uppercase',letterSpacing:0.8}}>Assigned</div><div style={{fontFamily:"'Barlow Condensed'",fontSize:22,fontWeight:900,color:'#22c55e',lineHeight:1}}>{cat.alloc}</div></div>
+                  <div><div style={{fontSize:9,color:DIM,textTransform:'uppercase',letterSpacing:0.8}}>Confirmed</div><div style={{fontFamily:"'Barlow Condensed'",fontSize:22,fontWeight:900,color:CYAN,lineHeight:1}}>{cat.conf}</div></div>
+                  <div><div style={{fontSize:9,color:DIM,textTransform:'uppercase',letterSpacing:0.8}}>Unassigned</div><div style={{fontFamily:"'Barlow Condensed'",fontSize:22,fontWeight:900,color:cat.unassigned>0?'#f59e0b':'#22c55e',lineHeight:1}}>{cat.unassigned}</div></div>
+                </div>
+              </div>
+              <div style={{height:4,background:'rgba(255,255,255,0.07)',borderRadius:4,overflow:'hidden',marginBottom:4}}>
+                <div style={{height:'100%',width:`${pct}%`,background:`linear-gradient(90deg,${cat.color},${cat.color}99)`,borderRadius:4}}/>
+              </div>
+              <div style={{display:'flex',justifyContent:'space-between'}}>
+                <span style={{fontSize:10,color:DIM}}>{pct}% assigned · {confPct}% confirmed</span>
+                {cat.unassigned>0&&<span style={{fontSize:10,fontWeight:700,color:'#f59e0b'}}>⚠ {cat.unassigned} still open</span>}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {/* Top recipients */}
+      {topPeople.length>0&&(
+        <>
+          <SectionDivider label="Top Recipients" color={DIM}/>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(200px,1fr))',gap:8,marginBottom:20}}>
+            {topPeople.map((p,i)=>(
+              <div key={p.name} style={{...FROST,border:`1px solid ${FROST_BORDER}`,borderRadius:10,padding:'12px 14px',display:'flex',alignItems:'center',gap:10}}>
+                <div style={{width:32,height:32,borderRadius:'50%',background:`${GRN}22`,color:GRN,display:'flex',alignItems:'center',justifyContent:'center',fontSize:12,fontWeight:700,flexShrink:0}}>{i+1}</div>
+                <div style={{flex:1,minWidth:0}}>
+                  <div style={{fontSize:13,fontWeight:600,color:TEXT,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{p.name}</div>
+                  <div style={{fontSize:11,color:DIM}}>{p.dept||'—'}</div>
+                </div>
+                <div style={{fontFamily:"'Barlow Condensed'",fontSize:24,fontWeight:900,color:GOLD}}>{p.qty}</div>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ── App ─────────────────────────────────────────────────────────── */
 function App(){
+  const [screen,setScreen]=useState('landing');  // 'landing' | 'app'
   const [data,setData]=useState({games:INIT_GAMES,events:INIT_EVENTS,viewing:INIT_VIEWING});
+  const [recipients,setRecipients]=useState([]);
   const [loaded,setLoaded]=useState(false);
   const [activeYear,setActiveYear]=useState(2026);
   const allYearsRef=useRef({2026:{games:INIT_GAMES,events:INIT_EVENTS,viewing:INIT_VIEWING},2027:{...EMPTY_YEAR}});
+  const recipientsRef=useRef([]);
   const [tab,setTab]=useState('games');
   const [expanded,setExpanded]=useState(null);
   const [modal,setModal]=useState(null);
@@ -583,7 +948,6 @@ function App(){
   const [addRGR,setAddRGR]=useState(false);
   const [addEvent,setAddEvent]=useState(false);
   const [addBokTown,setAddBokTown]=useState(false);
-
   const [saveStatus,setSaveStatus]=useState('');
   const saveTmr=useRef(null);
   const dataTs=useRef(0);
@@ -602,53 +966,49 @@ function App(){
     setShowTokenSetup(false);
   };
 
-  // Helper: parse Gist/LS payload into {yearData, allYears, ts}
   const parseRec=(rec,yr)=>{
     if(rec&&rec._schema==='v2'&&rec.years){
-      return{yearData:rec.years[yr]||{...EMPTY_YEAR},allYears:rec.years,ts:rec._ts||0};
+      return{yearData:rec.years[yr]||{...EMPTY_YEAR},allYears:rec.years,recipients:rec.recipients||[],ts:rec._ts||0};
     }else if(rec&&Array.isArray(rec.games)){
       const{_ts,...ld}=rec;
-      return{yearData:ld,allYears:{2026:ld},ts:_ts||0};
+      return{yearData:ld,allYears:{2026:ld},recipients:[],ts:_ts||0};
     }
     return null;
   };
 
-  // LOAD: localStorage first (instant), then Gist overwrites if newer
   useEffect(()=>{
     try{
       const lv2=localStorage.getItem(LS_KEY);
       const lv1=localStorage.getItem(LS_KEY_OLD);
       const raw=lv2||lv1;
-      if(raw){const p=JSON.parse(raw);const r=parseRec(p,activeYear);if(r){allYearsRef.current={...allYearsRef.current,...r.allYears};setData(r.yearData);dataTs.current=r.ts;}}
+      if(raw){const p=JSON.parse(raw);const r=parseRec(p,activeYear);if(r){allYearsRef.current={...allYearsRef.current,...r.allYears};recipientsRef.current=r.recipients;setData(r.yearData);setRecipients(r.recipients);dataTs.current=r.ts;}}
     }catch{}
     const tok=ghTok.current;
     if(!tok){setShowTokenSetup(true);setLoaded(true);setSaveStatus('⚠ token needed');return;}
     setSaveStatus('syncing...');
     fetch(`https://api.github.com/gists/${GIST_ID}`,{headers:{'Authorization':`Bearer ${tok}`,'Accept':'application/vnd.github.v3+json'}})
       .then(r=>r.ok?r.json():Promise.reject('api-err'))
-      .then(j=>{const content=j.files[GIST_FILE]?.content;if(!content)return;const rec=JSON.parse(content);const r=parseRec(rec,activeYear);if(r){allYearsRef.current={...allYearsRef.current,...r.allYears};suppressSave.current=true;setData(r.yearData);dataTs.current=r.ts;try{localStorage.setItem(LS_KEY,JSON.stringify(rec));}catch{}setSaveStatus('synced ✓');}else{setSaveStatus('ready ✓');}})
+      .then(j=>{const content=j.files[GIST_FILE]?.content;if(!content)return;const rec=JSON.parse(content);const r=parseRec(rec,activeYear);if(r){allYearsRef.current={...allYearsRef.current,...r.allYears};recipientsRef.current=r.recipients;suppressSave.current=true;setData(r.yearData);setRecipients(r.recipients);dataTs.current=r.ts;try{localStorage.setItem(LS_KEY,JSON.stringify(rec));}catch{}setSaveStatus('synced ✓');}else{setSaveStatus('ready ✓');}})
       .catch(()=>setSaveStatus('offline — local backup'))
       .finally(()=>setLoaded(true));
   },[]);
 
-  // Re-load when token is saved for the first time
   useEffect(()=>{
     if(!ghToken||!loaded)return;
     ghTok.current=ghToken;
     setSaveStatus('syncing...');
     fetch(`https://api.github.com/gists/${GIST_ID}`,{headers:{'Authorization':`Bearer ${ghToken}`,'Accept':'application/vnd.github.v3+json'}})
       .then(r=>r.ok?r.json():Promise.reject('api-err'))
-      .then(j=>{const content=j.files[GIST_FILE]?.content;if(!content)return;const rec=JSON.parse(content);const r=parseRec(rec,activeYear);if(r){allYearsRef.current={...allYearsRef.current,...r.allYears};suppressSave.current=true;setData(r.yearData);dataTs.current=r.ts;try{localStorage.setItem(LS_KEY,JSON.stringify(rec));}catch{}setSaveStatus('synced ✓');}else{setSaveStatus('ready ✓');}})
+      .then(j=>{const content=j.files[GIST_FILE]?.content;if(!content)return;const rec=JSON.parse(content);const r=parseRec(rec,activeYear);if(r){allYearsRef.current={...allYearsRef.current,...r.allYears};recipientsRef.current=r.recipients;suppressSave.current=true;setData(r.yearData);setRecipients(r.recipients);dataTs.current=r.ts;try{localStorage.setItem(LS_KEY,JSON.stringify(rec));}catch{}setSaveStatus('synced ✓');}else{setSaveStatus('ready ✓');}})
       .catch(()=>setSaveStatus('offline — local backup'));
   },[ghToken]);
 
-  // SAVE: stamp _ts, write localStorage immediately, debounce Gist 1.5s
   useEffect(()=>{
     if(!loaded)return;
     const ts=Date.now();
     const updatedYears={...allYearsRef.current,[activeYear]:data};
     allYearsRef.current=updatedYears;
-    const payload={_schema:'v2',years:updatedYears,_ts:ts};
+    const payload={_schema:'v2',years:updatedYears,recipients:recipientsRef.current,_ts:ts};
     try{localStorage.setItem(LS_KEY,JSON.stringify(payload));}catch{}
     if(suppressSave.current){suppressSave.current=false;return;}
     const tok=ghTok.current;
@@ -662,7 +1022,6 @@ function App(){
     },1500);
   },[data,loaded]);
 
-  // SYNC POLL: every 60s check if another browser saved newer data
   useEffect(()=>{
     if(!loaded)return;
     const poll=setInterval(()=>{
@@ -676,19 +1035,21 @@ function App(){
           const r=parseRec(rec,activeYear);
           if(r&&r.ts>dataTs.current){
             allYearsRef.current={...allYearsRef.current,...r.allYears};
+            recipientsRef.current=r.recipients;
             dataTs.current=r.ts;
             suppressSave.current=true;
             setData(r.yearData);
+            setRecipients(r.recipients);
             try{localStorage.setItem(LS_KEY,JSON.stringify(rec));}catch{}
-            setSaveStatus('↻ synced from other tab ✓');
+            setSaveStatus('↻ synced ✓');
             setTimeout(()=>setSaveStatus('saved ✓'),3000);
           }
-        })
-        .catch(()=>{});
+        }).catch(()=>{});
     },60000);
     return()=>clearInterval(poll);
   },[loaded]);
 
+  /* ── Updaters ── */
   const upGame=(id,fn)=>setData(d=>({...d,games:d.games.map(g=>g.id===id?fn(g):g)}));
   const upEvent=(id,fn)=>setData(d=>({...d,events:(d.events||[]).map(e=>e.id===id?fn(e):e)}));
   const upViewing=(id,fn)=>setData(d=>({...d,viewing:(d.viewing||[]).map(v=>v.id===id?fn(v):v)}));
@@ -715,10 +1076,16 @@ function App(){
 
   const saveAlloc=(alloc)=>{
     if(!alloc.manager||!alloc.qty)return;
-    if(modal.catId) upGame(modal.gameId,g=>({...g,categories:{...g.categories,[modal.catId]:{...g.categories[modal.catId],allocations:[...g.categories[modal.catId].allocations,alloc]}}}));
-    else if(modal.customCatId) upGame(modal.gameId,g=>({...g,customCats:(g.customCats||[]).map(cc=>cc.id===modal.customCatId?{...cc,allocations:[...(cc.allocations||[]),alloc]}:cc)}));
-    else if(modal.eventId) upEvent(modal.eventId,e=>({...e,allocations:[...(e.allocations||[]),alloc]}));
-    else if(modal.viewingId) upViewing(modal.viewingId,v=>({...v,allocations:[...(v.allocations||[]),alloc]}));
+    // Enrich alloc with context for WhatsApp
+    let _ctx={};
+    if(modal.gameId){const g=data.games.find(x=>x.id===modal.gameId);if(g)_ctx={title:g.match,date:g.date,venue:g.location};}
+    else if(modal.eventId){const e=(data.events||[]).find(x=>x.id===modal.eventId);if(e)_ctx={title:e.name,date:e.date,venue:e.location};}
+    else if(modal.viewingId){const v=(data.viewing||[]).find(x=>x.id===modal.viewingId);if(v)_ctx={title:v.match,date:v.date,venue:v.location};}
+    const enriched={...alloc,_ctx};
+    if(modal.catId) upGame(modal.gameId,g=>({...g,categories:{...g.categories,[modal.catId]:{...g.categories[modal.catId],allocations:[...g.categories[modal.catId].allocations,enriched]}}}));
+    else if(modal.customCatId) upGame(modal.gameId,g=>({...g,customCats:(g.customCats||[]).map(cc=>cc.id===modal.customCatId?{...cc,allocations:[...(cc.allocations||[]),enriched]}:cc)}));
+    else if(modal.eventId) upEvent(modal.eventId,e=>({...e,allocations:[...(e.allocations||[]),enriched]}));
+    else if(modal.viewingId) upViewing(modal.viewingId,v=>({...v,allocations:[...(v.allocations||[]),enriched]}));
     setModal(null);
   };
 
@@ -729,9 +1096,8 @@ function App(){
   const togConfViewing=(vId,aId)=>upViewing(vId,v=>({...v,allocations:(v.allocations||[]).map(a=>a.id===aId?{...a,confirmed:!a.confirmed}:a)}));
   const delAllocViewing=(vId,aId)=>upViewing(vId,v=>({...v,allocations:(v.allocations||[]).filter(a=>a.id!==aId)}));
 
-  // Year switching — saves current year's data, loads new year's
   const switchYear=(yr)=>{
-    if(yr===activeYear)return;
+    if(yr===activeYear){setScreen('app');return;}
     allYearsRef.current={...allYearsRef.current,[activeYear]:data};
     const newYearData=allYearsRef.current[yr]||{...EMPTY_YEAR};
     suppressSave.current=true;
@@ -739,57 +1105,54 @@ function App(){
     setActiveYear(yr);
     setTab('games');
     setExpanded(null);
+    setScreen('app');
   };
 
-  // Excel export — dynamically loads SheetJS, then writes workbook
   const exportExcel=async(yr)=>{
     const yd=yr===activeYear?data:(allYearsRef.current[yr]||EMPTY_YEAR);
     if(!window.XLSX){
       await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);});
     }
     const wb=window.XLSX.utils.book_new();
-    // --- Summary sheet ---
     const sumRows=[['Type','Name','Date','Location','Total Tickets','Assigned','Unassigned','% Assigned','Status']];
     for(const g of(yd.games||[])){
       const tt=CATS.reduce((s,c)=>s+(parseInt(g.categories?.[c.id]?.total)||0),0);
       const ta=CATS.reduce((s,c)=>s+getAlloc(g.categories?.[c.id]||{}),0);
       const ua=tt-ta;
-      sumRows.push(['Game',g.match||'',g.date,`${g.stadium||''} ${g.time?'@ '+g.time:''}`.trim(),tt,ta,ua,tt>0?Math.round(ta/tt*100)+'%':'-',ua===0&&tt>0?'✓ Complete':ua>0?'⚠ Partial':'—']);
+      sumRows.push(['Game',g.match||'',g.date,g.location||'',tt,ta,ua,tt>0?Math.round(ta/tt*100)+'%':'-',ua===0&&tt>0?'✓ Complete':ua>0?'⚠ Partial':'—']);
     }
-    for(const e of(yd.events||[])){const tt=parseInt(e.total)||0;const ta=(e.allocations||[]).reduce((s,a)=>s+(parseInt(a.qty)||0),0);sumRows.push(['Special Event',e.name||e.match||'',e.date,e.location||'',tt,ta,tt-ta,tt>0?Math.round(ta/tt*100)+'%':'-',ta>=tt&&tt>0?'✓ Complete':ta>0?'⚠ Partial':'—']);}
-    for(const v of(yd.viewing||[])){const tc=parseInt(v.capacity)||0;const ta=(v.allocations||[]).reduce((s,a)=>s+(parseInt(a.qty)||0),0);sumRows.push(['BokTown',v.name||'BokTown',v.date,v.venue||'',tc,ta,tc-ta,tc>0?Math.round(ta/tc*100)+'%':'-',ta>=tc&&tc>0?'✓ Complete':ta>0?'⚠ Partial':'—']);}
+    for(const e of(yd.events||[])){const tt=parseInt(e.total)||0;const ta=(e.allocations||[]).reduce((s,a)=>s+(parseInt(a.qty)||0),0);sumRows.push(['Special Event',e.name||'',e.date,e.location||'',tt,ta,tt-ta,tt>0?Math.round(ta/tt*100)+'%':'-',ta>=tt&&tt>0?'✓ Complete':ta>0?'⚠ Partial':'—']);}
+    for(const v of(yd.viewing||[])){const tc=parseInt(v.tickets)||0;const ta=(v.allocations||[]).reduce((s,a)=>s+(parseInt(a.qty)||0),0);sumRows.push(['BokTown',v.match||'BokTown',v.date,v.location||'',tc,ta,tc-ta,tc>0?Math.round(ta/tc*100)+'%':'-',ta>=tc&&tc>0?'✓ Complete':ta>0?'⚠ Partial':'—']);}
     window.XLSX.utils.book_append_sheet(wb,window.XLSX.utils.aoa_to_sheet(sumRows),`Summary ${yr}`);
-    // --- Games detail sheet ---
-    const gRows=[['Game','Date','Type','Stadium','Time','Category','Category Label','Cat Total','Person','Dept/Group','Notes','Qty','Confirmed']];
+    const gRows=[['Game','Date','Type','Location','Category','Category Label','Cat Total','Person','Dept/Group','Notes','Qty','Confirmed']];
     for(const g of(yd.games||[])){
       for(const cat of CATS){
         const cd=g.categories?.[cat.id]||{};const catLabel=g.catMeta?.[cat.id]?.label||cat.label;const catTotal=parseInt(cd.total)||0;
-        for(const a of(cd.allocations||[])){gRows.push([g.match,g.date,g.type||'',g.stadium||'',g.time||'',cat.id,catLabel,catTotal,a.manager,a.dept||'',a.notes||'',parseInt(a.qty)||0,a.confirmed?'Yes':'No']);}
-        if(!(cd.allocations||[]).length&&catTotal>0)gRows.push([g.match,g.date,g.type||'',g.stadium||'',g.time||'',cat.id,catLabel,catTotal,'(none)','','',0,'']);
+        for(const a of(cd.allocations||[])){gRows.push([g.match,g.date,g.type||'',g.location||'',cat.id,catLabel,catTotal,a.manager,a.dept||'',a.notes||'',parseInt(a.qty)||0,a.confirmed?'Yes':'No']);}
+        if(!(cd.allocations||[]).length&&catTotal>0)gRows.push([g.match,g.date,g.type||'',g.location||'',cat.id,catLabel,catTotal,'(none)','','',0,'']);
       }
-      for(const cc of(g.customCats||[])){for(const a of(cc.allocations||[])){gRows.push([g.match,g.date,g.type||'',g.stadium||'',g.time||'','custom',cc.label,parseInt(cc.total)||0,a.manager,a.dept||'',a.notes||'',parseInt(a.qty)||0,a.confirmed?'Yes':'No']);}}
+      for(const cc of(g.customCats||[])){for(const a of(cc.allocations||[])){gRows.push([g.match,g.date,g.type||'',g.location||'','custom',cc.label,parseInt(cc.total)||0,a.manager,a.dept||'',a.notes||'',parseInt(a.qty)||0,a.confirmed?'Yes':'No']);}}
     }
     window.XLSX.utils.book_append_sheet(wb,window.XLSX.utils.aoa_to_sheet(gRows),`Games ${yr}`);
-    // --- Events sheet ---
     const eRows=[['Event','Date','Type','Location','Total','Person','Dept','Notes','Qty','Confirmed']];
-    for(const e of(yd.events||[])){
-      const baseTotal=parseInt(e.total)||0;
-      for(const a of(e.allocations||[])){eRows.push([e.name||e.match||'',e.date,e.type||'',e.location||'',baseTotal,a.manager,a.dept||'',a.notes||'',parseInt(a.qty)||0,a.confirmed?'Yes':'No']);}
-      for(const cc of(e.customCats||[])){for(const a of(cc.allocations||[])){eRows.push([e.name||e.match||'',e.date,e.type||'',e.location||'',parseInt(cc.total)||0,a.manager,a.dept||'',a.notes||'',parseInt(a.qty)||0,a.confirmed?'Yes':'No']);}}
-      if(!(e.allocations||[]).length&&!(e.customCats||[]).length)eRows.push([e.name||e.match||'',e.date,e.type||'',e.location||'',baseTotal,'(none)','','',0,'']);
-    }
+    for(const e of(yd.events||[])){const baseTotal=parseInt(e.total)||0;for(const a of(e.allocations||[])){eRows.push([e.name||'',e.date,e.type||'',e.location||'',baseTotal,a.manager,a.dept||'',a.notes||'',parseInt(a.qty)||0,a.confirmed?'Yes':'No']);}for(const cc of(e.customCats||[])){for(const a of(cc.allocations||[])){eRows.push([e.name||'',e.date,e.type||'',e.location||'',parseInt(cc.total)||0,a.manager,a.dept||'',a.notes||'',parseInt(a.qty)||0,a.confirmed?'Yes':'No']);}}if(!(e.allocations||[]).length&&!(e.customCats||[]).length)eRows.push([e.name||'',e.date,e.type||'',e.location||'',baseTotal,'(none)','','',0,'']);}
     window.XLSX.utils.book_append_sheet(wb,window.XLSX.utils.aoa_to_sheet(eRows),`Events ${yr}`);
-    // --- BokTowns sheet ---
-    const vRows=[['Venue','Date','Capacity','Person','Dept','Notes','Qty','Confirmed']];
-    for(const v of(yd.viewing||[])){
-      const cap=parseInt(v.capacity)||0;
-      for(const a of(v.allocations||[])){vRows.push([v.name||'BokTown',v.date,cap,a.manager,a.dept||'',a.notes||'',parseInt(a.qty)||0,a.confirmed?'Yes':'No']);}
-      if(!(v.allocations||[]).length)vRows.push([v.name||'BokTown',v.date,cap,'(none)','','',0,'']);
-    }
+    const vRows=[['Venue','Date','Tickets','Person','Dept','Notes','Qty','Confirmed']];
+    for(const v of(yd.viewing||[])){const cap=parseInt(v.tickets)||0;for(const a of(v.allocations||[])){vRows.push([v.match||'BokTown',v.date,cap,a.manager,a.dept||'',a.notes||'',parseInt(a.qty)||0,a.confirmed?'Yes':'No']);}if(!(v.allocations||[]).length)vRows.push([v.match||'BokTown',v.date,cap,'(none)','','',0,'']);}
     window.XLSX.utils.book_append_sheet(wb,window.XLSX.utils.aoa_to_sheet(vRows),`Boktowns ${yr}`);
+    if(recipients.length>0){
+      const rRows=[['Name','Department','Company'],...recipients.map(r=>[r.name,r.dept||'',r.company||''])];
+      window.XLSX.utils.book_append_sheet(wb,window.XLSX.utils.aoa_to_sheet(rRows),'Recipients');
+    }
     window.XLSX.writeFile(wb,`Springbok-Tickets-${yr}.xlsx`);
   };
 
+  /* ── Recipients handlers ── */
+  const addRecipient=(r)=>{const updated=[...recipientsRef.current,r];recipientsRef.current=updated;setRecipients(updated);};
+  const deleteRecipient=(id)=>{const updated=recipientsRef.current.filter(r=>r.id!==id);recipientsRef.current=updated;setRecipients(updated);};
+  const editRecipient=(id,form)=>{const updated=recipientsRef.current.map(r=>r.id===id?{...r,...form}:r);recipientsRef.current=updated;setRecipients(updated);};
+
+  /* ── Derived state ── */
   const sortedGames=[...data.games].sort((a,b)=>new Date(a.date)-new Date(b.date));
   const sortedEvents=[...(data.events||[])].sort((a,b)=>new Date(a.date)-new Date(b.date));
   const sortedViewing=[...(data.viewing||[])].sort((a,b)=>new Date(a.date)-new Date(b.date));
@@ -803,26 +1166,45 @@ function App(){
   const upcomingEvents=sortedEvents.filter(e=>daysUntil(e.date)>=0);
   const pastEvents=sortedEvents.filter(e=>daysUntil(e.date)<0);
 
-  return(
-    <div style={{fontFamily:"'DM Sans',sans-serif",background:'transparent',minHeight:'100vh',color:TEXT,position:'relative',zIndex:1}}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600&display=swap');*{box-sizing:border-box;margin:0;padding:0}::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:#30363d;border-radius:3px}input,button,select{font-family:'DM Sans',sans-serif}`}</style>
-
-      {/* Token setup modal */}
-      {showTokenSetup&&<div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.85)',zIndex:999,display:'flex',alignItems:'center',justifyContent:'center'}}>
-        <div style={{...FROST,background:'rgba(16,21,30,0.92)',border:'1px solid rgba(255,255,255,0.12)',borderRadius:14,padding:32,maxWidth:460,width:'90%'}}>
-          <div style={{fontFamily:"'Barlow Condensed'",fontSize:22,fontWeight:900,marginBottom:4,letterSpacing:0.8}}>🔑 GitHub Token Setup</div>
-          <div style={{fontSize:14,color:DIM,marginBottom:20,lineHeight:1.7}}>
-            Enter your GitHub Personal Access Token (PAT) to enable cross-browser sync. This is stored only in this browser — never in the code.
-            <br/><br/>
-            Create one at <span style={{color:GRN}}>github.com → Settings → Developer settings → Tokens (classic)</span> with <strong>gist</strong> scope.
+  /* ── Landing screen ── */
+  if(screen==='landing'){
+    return(
+      <div style={{fontFamily:"'Inter','DM Sans',sans-serif",background:'transparent',minHeight:'100vh',color:TEXT,position:'relative',zIndex:1}}>
+        <style>{`@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600&display=swap');`}</style>
+        {showTokenSetup&&<div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.85)',zIndex:999,display:'flex',alignItems:'center',justifyContent:'center'}}>
+          <div style={{...FROST,background:'rgba(12,18,30,0.94)',border:'1px solid rgba(255,255,255,0.12)',borderRadius:16,padding:32,maxWidth:460,width:'90%'}}>
+            <div style={{fontFamily:"'Barlow Condensed'",fontSize:22,fontWeight:900,marginBottom:4,letterSpacing:0.8}}>🔑 GitHub Token Setup</div>
+            <div style={{fontSize:14,color:DIM,marginBottom:20,lineHeight:1.7}}>Enter your GitHub Personal Access Token (PAT) to enable cross-browser sync. Stored only in this browser — never in the code.<br/><br/>Create at <span style={{color:GRN}}>github.com → Settings → Developer settings → Tokens (classic)</span> with <strong>gist</strong> scope.</div>
+            <input value={tokenInput} onChange={e=>setTokenInput(e.target.value)} onKeyDown={e=>e.key==='Enter'&&saveToken(tokenInput)} placeholder="ghp_..."
+              style={{width:'100%',background:BG,border:`1px solid ${BORDER}`,borderRadius:8,padding:'10px 14px',color:TEXT,fontSize:14,marginBottom:14}}/>
+            <div style={{display:'flex',gap:8}}>
+              <button onClick={()=>saveToken(tokenInput)} style={{flex:1,background:GRN,color:'#fff',fontWeight:700,fontSize:14,padding:'10px 0',borderRadius:8,border:'none',cursor:'pointer'}}>Save & Connect</button>
+            </div>
+            {ghToken&&<button onClick={()=>setShowTokenSetup(false)} style={{marginTop:10,width:'100%',background:'transparent',color:DIM,fontSize:13,border:'none',cursor:'pointer'}}>Cancel</button>}
           </div>
-          <input
-            value={tokenInput}
-            onChange={e=>setTokenInput(e.target.value)}
-            onKeyDown={e=>e.key==='Enter'&&saveToken(tokenInput)}
-            placeholder="ghp_..."
-            style={{width:'100%',background:BG,border:`1px solid ${BORDER}`,borderRadius:8,padding:'10px 14px',color:TEXT,fontSize:14,marginBottom:14,outline:'none'}}
-          />
+        </div>}
+        <LandingPage
+          allYearsRef={allYearsRef}
+          onEnterYear={yr=>switchYear(yr)}
+          saveStatus={saveStatus}
+          ghToken={ghToken}
+          onSetupToken={()=>{setTokenInput(ghToken);setShowTokenSetup(true);}}/>
+      </div>
+    );
+  }
+
+  /* ── Main app screen ── */
+  return(
+    <div style={{fontFamily:"'Inter','DM Sans',sans-serif",background:'transparent',minHeight:'100vh',color:TEXT,position:'relative',zIndex:1}}>
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600&display=swap');*{box-sizing:border-box;margin:0;padding:0}::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.14);border-radius:3px}input,button,select{font-family:'Inter','DM Sans',sans-serif}`}</style>
+
+      {/* Token modal */}
+      {showTokenSetup&&<div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.85)',zIndex:999,display:'flex',alignItems:'center',justifyContent:'center'}}>
+        <div style={{...FROST,background:'rgba(12,18,30,0.94)',border:'1px solid rgba(255,255,255,0.12)',borderRadius:14,padding:32,maxWidth:460,width:'90%'}}>
+          <div style={{fontFamily:"'Barlow Condensed'",fontSize:22,fontWeight:900,marginBottom:4,letterSpacing:0.8}}>🔑 GitHub Token Setup</div>
+          <div style={{fontSize:14,color:DIM,marginBottom:20,lineHeight:1.7}}>Enter your GitHub PAT for cross-browser sync. Stored only in this browser — never in the code.<br/><br/>Create at <span style={{color:GRN}}>github.com → Settings → Developer settings → Tokens (classic)</span> with <strong>gist</strong> scope.</div>
+          <input value={tokenInput} onChange={e=>setTokenInput(e.target.value)} onKeyDown={e=>e.key==='Enter'&&saveToken(tokenInput)} placeholder="ghp_..."
+            style={{width:'100%',background:BG,border:`1px solid ${BORDER}`,borderRadius:8,padding:'10px 14px',color:TEXT,fontSize:14,marginBottom:14}}/>
           <div style={{display:'flex',gap:8}}>
             <button onClick={()=>saveToken(tokenInput)} style={{flex:1,background:GRN,color:'#fff',fontWeight:700,fontSize:14,padding:'10px 0',borderRadius:8,border:'none',cursor:'pointer'}}>Save & Connect</button>
           </div>
@@ -831,13 +1213,13 @@ function App(){
       </div>}
 
       {/* Header */}
-      <header style={{background:'rgba(10,16,26,0.84)',backdropFilter:'blur(22px)',WebkitBackdropFilter:'blur(22px)',borderBottom:'1px solid rgba(255,255,255,0.07)',boxShadow:'0 1px 0 rgba(255,255,255,0.04),0 4px 24px rgba(0,0,0,0.35)',padding:'0 24px',position:'sticky',top:0,zIndex:20}}>
+      <header style={{background:'rgba(4,10,22,0.82)',backdropFilter:'blur(22px)',WebkitBackdropFilter:'blur(22px)',borderBottom:'1px solid rgba(255,255,255,0.07)',boxShadow:'0 1px 0 rgba(255,255,255,0.04),0 4px 24px rgba(0,0,0,0.35)',padding:'0 24px',position:'sticky',top:0,zIndex:20}}>
         <div style={{maxWidth:1100,margin:'0 auto',display:'flex',alignItems:'center',justifyContent:'space-between',height:62}}>
           <div style={{display:'flex',alignItems:'center',gap:12}}>
-            <div style={{width:36,height:36,background:`linear-gradient(135deg,${GRN},#005a27)`,borderRadius:8,display:'flex',alignItems:'center',justifyContent:'center',fontSize:20,flexShrink:0}}>🏉</div>
+            <button onClick={()=>setScreen('landing')} style={{width:36,height:36,background:`linear-gradient(135deg,${GRN},#005a27)`,borderRadius:8,display:'flex',alignItems:'center',justifyContent:'center',fontSize:20,flexShrink:0,border:'none',cursor:'pointer',padding:0}} title="Back to Season Select">🏉</button>
             <div>
               <div style={{fontFamily:"'Barlow Condensed'",fontSize:21,fontWeight:900,letterSpacing:1.6,lineHeight:1}}>SPRINGBOK TICKET TRACKER</div>
-              <div style={{fontSize:11,color:DIM,letterSpacing:0.8,textTransform:'uppercase',marginTop:1}}>Hyundai SA · Sponsorship Management · <span style={{color:GOLD}}>{activeYear} Season</span></div>
+              <div style={{fontSize:11,color:DIM,letterSpacing:0.8,textTransform:'uppercase',marginTop:1}}>Hyundai SA · <span style={{color:GOLD}}>{activeYear} Season</span></div>
             </div>
           </div>
           <div style={{display:'flex',alignItems:'center',gap:8}}>
@@ -854,28 +1236,29 @@ function App(){
 
       <div style={{maxWidth:1100,margin:'0 auto',padding:'24px 24px 60px'}}>
 
-        {/* Year switcher */}
+        {/* Year switcher + Excel */}
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:20,flexWrap:'wrap',gap:10}}>
           <div style={{display:'flex',gap:6,background:'rgba(255,255,255,0.04)',borderRadius:12,padding:4,border:`1px solid ${BORDER}`}}>
             {SUPPORTED_YEARS.map(yr=>{
               const isActive=yr===activeYear;
-              const isPast=yr<2027;
               return(
                 <button key={yr} onClick={()=>switchYear(yr)}
                   style={{background:isActive?GRN:'transparent',color:isActive?'#fff':DIM,fontFamily:"'Barlow Condensed'",fontSize:14,fontWeight:900,letterSpacing:1.2,padding:'7px 20px',borderRadius:9,border:'none',cursor:'pointer',display:'flex',alignItems:'center',gap:7,transition:'all 0.18s ease'}}>
                   {yr}
                   <span style={{fontSize:10,fontWeight:800,letterSpacing:0.6,opacity:0.85,textTransform:'uppercase'}}>
-                    {isPast&&yr<new Date().getFullYear()+1?'✓ DONE':'→ NEW'}
+                    {yr===2026?'✓ DONE':'→ NEW'}
                   </span>
                 </button>
               );
             })}
           </div>
-          <button onClick={()=>exportExcel(activeYear)}
-            style={{...FROST,border:`1px solid ${FROST_BORDER}`,borderRadius:10,padding:'8px 18px',cursor:'pointer',display:'flex',alignItems:'center',gap:8,color:GOLD,fontSize:12,fontWeight:700,letterSpacing:0.5}}>
-            <span style={{fontSize:16}}>📊</span>
-            Download {activeYear} Excel
-          </button>
+          <div style={{display:'flex',gap:8}}>
+            <button onClick={()=>setScreen('landing')} style={{...FROST,border:`1px solid ${FROST_BORDER}`,borderRadius:10,padding:'8px 16px',cursor:'pointer',color:DIM,fontSize:12,fontWeight:600}}>← Seasons</button>
+            <button onClick={()=>exportExcel(activeYear)}
+              style={{...FROST,border:`1px solid ${GOLD}33`,borderRadius:10,padding:'8px 18px',cursor:'pointer',display:'flex',alignItems:'center',gap:8,color:GOLD,fontSize:12,fontWeight:700}}>
+              <span style={{fontSize:16}}>📊</span>Download {activeYear} Excel
+            </button>
+          </div>
         </div>
 
         {/* Stats bar */}
@@ -887,6 +1270,7 @@ function App(){
             {label:'Upcoming Games',val:upcoming,color:GOLD}
           ].map(s=>(
             <div key={s.label} style={{...FROST,border:`1px solid ${FROST_BORDER}`,borderLeft:`3px solid ${s.color}`,borderRadius:12,padding:'16px 20px',position:'relative',overflow:'hidden'}}>
+              <div style={{position:'absolute',top:0,right:0,width:60,height:60,borderRadius:'50%',background:`radial-gradient(circle,${s.color}18,transparent)`,transform:'translate(20px,-20px)',pointerEvents:'none'}}/>
               <div style={{fontSize:10,color:DIM,textTransform:'uppercase',letterSpacing:1,fontWeight:700,marginBottom:6}}>{s.label}</div>
               <div style={{fontFamily:"'Barlow Condensed'",fontSize:40,fontWeight:900,color:s.color,lineHeight:1}}>{s.val}</div>
             </div>
@@ -905,25 +1289,22 @@ function App(){
           };
           const upcomingViewing=sortedViewing.filter(v=>daysUntil(v.date)>=0);
           const tabs=[
-            {id:'games',   label:'GAMES',          count:sortedGames.length, urgency:tabUrgency(upcomingGames)},
-            {id:'events',  label:'SPECIAL EVENTS', count:sortedEvents.length, urgency:tabUrgency(upcomingEvents)},
-            {id:'viewing', label:'BOKTOWNS',        count:sortedViewing.length, urgency:tabUrgency(upcomingViewing)},
+            {id:'games',      label:'GAMES',          count:sortedGames.length,  urgency:tabUrgency(upcomingGames)},
+            {id:'events',     label:'SPECIAL EVENTS', count:sortedEvents.length, urgency:tabUrgency(upcomingEvents)},
+            {id:'viewing',    label:'BOKTOWNS',        count:sortedViewing.length,urgency:tabUrgency(upcomingViewing)},
+            {id:'recipients', label:'RECIPIENTS',      count:recipients.length,   urgency:null},
+            {id:'scorecard',  label:'SCORECARD',       count:null,                urgency:null},
           ];
           return(
-            <div style={{display:'flex',gap:0,borderBottom:`1px solid ${BORDER}`,marginBottom:22}}>
+            <div style={{display:'flex',gap:0,borderBottom:`1px solid ${BORDER}`,marginBottom:22,overflowX:'auto'}}>
               {tabs.map(t=>(
                 <button key={t.id} onClick={()=>setTab(t.id)}
-                  style={{background:'none',color:tab===t.id?GRN:DIM,fontSize:11,fontWeight:800,padding:'11px 20px',borderBottom:tab===t.id?`2px solid ${GRN}`:'2px solid transparent',marginBottom:-1,letterSpacing:1,border:'none',cursor:'pointer',display:'flex',alignItems:'center',gap:7,textTransform:'uppercase',position:'relative'}}>
+                  style={{background:'none',color:tab===t.id?GRN:DIM,fontSize:11,fontWeight:800,padding:'11px 16px',borderBottom:tab===t.id?`2px solid ${GRN}`:'2px solid transparent',marginBottom:-1,letterSpacing:1,border:'none',cursor:'pointer',display:'flex',alignItems:'center',gap:6,textTransform:'uppercase',position:'relative',whiteSpace:'nowrap'}}>
                   {t.urgency&&tab!==t.id&&(
-                    <span title={`⚠ Upcoming event ${t.urgency.label}`} style={{width:7,height:7,borderRadius:'50%',background:t.urgency.color,flexShrink:0,animation:'urgency-pulse 1.4s ease-in-out infinite',display:'inline-block',color:t.urgency.color}}/>
+                    <span style={{width:7,height:7,borderRadius:'50%',background:t.urgency.color,flexShrink:0,animation:'urgency-pulse 1.4s ease-in-out infinite',display:'inline-block'}}/>
                   )}
                   {t.label}
-                  <span style={{background:tab===t.id?GRN+'33':'rgba(255,255,255,0.07)',color:tab===t.id?GRN:'#555d6b',borderRadius:10,fontSize:10,fontWeight:800,padding:'1px 7px',lineHeight:'16px',flexShrink:0}}>{t.count}</span>
-                  {t.urgency&&tab!==t.id&&(
-                    <span style={{position:'absolute',top:6,right:6,fontSize:8,fontWeight:800,color:t.urgency.color,letterSpacing:0.5,textTransform:'uppercase',lineHeight:1,opacity:0.85}}>
-                      {t.urgency.label==='within 3 days'?'NOW':t.urgency.label==='within 1 week'?'7D':'14D'}
-                    </span>
-                  )}
+                  {t.count!=null&&<span style={{background:tab===t.id?GRN+'33':'rgba(255,255,255,0.07)',color:tab===t.id?GRN:'#555d6b',borderRadius:10,fontSize:10,fontWeight:800,padding:'1px 7px',lineHeight:'16px',flexShrink:0}}>{t.count}</span>}
                 </button>
               ))}
             </div>
@@ -933,20 +1314,19 @@ function App(){
         {/* ── GAMES TAB ── */}
         {tab==='games'&&(
           <div>
-            <SectionDivider label="2026 Season" color={GRN}
+            <SectionDivider label={`${activeYear} Season`} color={GRN}
               actions={[
                 <button key="add" onClick={()=>setAddGame(true)} style={{background:GRN,color:'#fff',fontWeight:700,fontSize:12,padding:'6px 14px',borderRadius:7,border:'none',cursor:'pointer'}}>+ Add Game</button>,
                 <button key="rgr" onClick={()=>setAddRGR(true)} style={{background:ORANGE,color:'#fff',fontWeight:700,fontSize:12,padding:'6px 14px',borderRadius:7,border:'none',cursor:'pointer'}}>🔥 + RGR</button>
               ]}/>
             {addGame&&<InlineForm title="New Game" accent={GRN}
               fields={[{label:'Date',key:'date',type:'date'},{label:'Match',key:'match',placeholder:'e.g. vs France'},{label:'Location',key:'location',placeholder:'Ellis Park, Johannesburg'},{label:'Competition / Type',key:'type',placeholder:'Nations Championship'}]}
-              onSave={f=>{if(!f.date||!f.match)return;setData(d=>({...d,games:[...d.games,{id:uid(),...f,categories:mkCats()}]}));setAddGame(false);}}
+              onSave={f=>{if(!f.date||!f.match)return;setData(d=>({...d,games:[...d.games,{id:uid(),...f,categories:mkCats(),catMeta:mkGameCatMeta(),customCats:[]}]}));setAddGame(false);}}
               onCancel={()=>setAddGame(false)}/>}
             {addRGR&&<InlineForm title="New RGR Game" accent={ORANGE}
               fields={[{label:'Date',key:'date',type:'date'},{label:'Match',key:'match',placeholder:'Springboks vs All Blacks',default:'Springboks vs All Blacks'},{label:'Location / Venue',key:'location',placeholder:'e.g. Ellis Park, Johannesburg'}]}
               onSave={f=>{if(!f.date||!f.match)return;setData(d=>({...d,games:[...d.games,{id:uid(),...f,type:"Rugby's Greatest Rivalry (RGR)",categories:mkCats(),catMeta:mkGameCatMeta(),customCats:[]}]}));setAddRGR(false);}}
               onCancel={()=>setAddRGR(false)}/>}
-
             {upcomingGames.length>0&&(
               <div style={{marginBottom:22}}>
                 <SectionDivider label="Upcoming" count={upcomingGames.length} color={GRN}/>
@@ -966,7 +1346,6 @@ function App(){
                 </div>
               </div>
             )}
-
             {pastGames.length>0&&(
               <div>
                 <SectionDivider label="Past Games" count={pastGames.length} color={DIM}/>
@@ -993,21 +1372,17 @@ function App(){
         {tab==='events'&&(
           <div>
             <SectionDivider label="Special Events & Hospitality" color={GOLD}
-              actions={[
-                <button key="add" onClick={()=>setAddEvent(true)} style={{background:GOLD,color:'#000',fontWeight:700,fontSize:12,padding:'6px 14px',borderRadius:7,border:'none',cursor:'pointer'}}>+ Add Event</button>
-              ]}/>
+              actions={[<button key="add" onClick={()=>setAddEvent(true)} style={{background:GOLD,color:'#000',fontWeight:700,fontSize:12,padding:'6px 14px',borderRadius:7,border:'none',cursor:'pointer'}}>+ Add Event</button>]}/>
             {addEvent&&<InlineForm title="New Special Event" accent={GOLD}
               fields={[{label:'Date',key:'date',type:'date'},{label:'Event Name',key:'name',placeholder:'Golf Day 2026'},{label:'Type',key:'type',placeholder:'Golf Day / VIP / Dinner'},{label:'Location',key:'location',placeholder:'The Forum Hyde Park, Sandton'},{label:'Total Invitations',key:'total',type:'number',placeholder:'0'},{label:'Notes / Details',key:'notes',placeholder:'e.g. R3800/ticket',full:true}]}
-              onSave={f=>{if(!f.date||!f.name)return;setData(d=>({...d,events:[...(d.events||[]),{id:uid(),...f,allocations:[]}]}));setAddEvent(false);}}
+              onSave={f=>{if(!f.date||!f.name)return;setData(d=>({...d,events:[...(d.events||[]),{id:uid(),...f,allocations:[],customCats:[]}]}));setAddEvent(false);}}
               onCancel={()=>setAddEvent(false)}/>}
-
             {sortedEvents.length===0&&!addEvent&&(
               <div style={{textAlign:'center',color:DIM,padding:'56px 0'}}>
                 <div style={{fontSize:36,marginBottom:12,opacity:0.5}}>⛳</div>
                 <div style={{fontSize:14,fontWeight:600}}>No special events yet</div>
               </div>
             )}
-
             {upcomingEvents.length>0&&(
               <div style={{marginBottom:22}}>
                 <SectionDivider label="Upcoming" count={upcomingEvents.length} color={GOLD}/>
@@ -1027,7 +1402,6 @@ function App(){
                 </div>
               </div>
             )}
-
             {pastEvents.length>0&&(
               <div>
                 <SectionDivider label="Past Events" count={pastEvents.length} color={DIM}/>
@@ -1054,9 +1428,7 @@ function App(){
         {tab==='viewing'&&(
           <div>
             <SectionDivider label="Castle Lager BokTowns" color={ORANGE}
-              actions={[
-                <button key="add" onClick={()=>setAddBokTown(true)} style={{background:ORANGE,color:'#fff',fontWeight:700,fontSize:12,padding:'6px 14px',borderRadius:7,border:'none',cursor:'pointer'}}>+ Add BokTown</button>
-              ]}/>
+              actions={[<button key="add" onClick={()=>setAddBokTown(true)} style={{background:ORANGE,color:'#fff',fontWeight:700,fontSize:12,padding:'6px 14px',borderRadius:7,border:'none',cursor:'pointer'}}>+ Add BokTown</button>]}/>
             <div style={{...FROST,background:'rgba(26,16,8,0.45)',border:`1px solid ${ORANGE}22`,borderLeft:`3px solid ${ORANGE}44`,borderRadius:10,padding:'11px 16px',marginBottom:18,fontSize:13,color:DIM,lineHeight:1.6}}>
               Remote viewing (big screen) events for RGR games, assigned to dealerships. Each BokTown gets an allocated ticket count distributed across dealer partners.
             </div>
@@ -1068,16 +1440,14 @@ function App(){
                 {label:'Number of Tickets',key:'tickets',type:'number',placeholder:'20',default:'20'},
                 {label:'Notes (Dealership / Instructions)',key:'notes',placeholder:'e.g. Bedfordview Dealership',full:true},
               ]}
-              onSave={f=>{if(!f.location)return;setData(d=>({...d,viewing:[...(d.viewing||[]),{id:uid(),date:f.date,match:f.game||'RGR Game',location:f.location,tickets:f.tickets||'20',allocations:[],notes:f.notes}]}));setAddBokTown(false);}}
+              onSave={f=>{if(!f.location)return;setData(d=>({...d,viewing:[...(d.viewing||[]),{id:uid(),date:f.date,match:f.game||'RGR Game',location:f.location,tickets:f.tickets||'20',allocations:[],notes:f.notes,customCats:[]}]}));setAddBokTown(false);}}
               onCancel={()=>setAddBokTown(false)}/>}
-
             {sortedViewing.length===0&&!addBokTown&&(
               <div style={{textAlign:'center',color:DIM,padding:'56px 0'}}>
                 <div style={{fontSize:36,marginBottom:12,opacity:0.5}}>📺</div>
                 <div style={{fontSize:14,fontWeight:600}}>No BokTowns yet</div>
               </div>
             )}
-
             <div style={{display:'flex',flexDirection:'column',gap:10}}>
               {sortedViewing.map(v=>{
                 const days=daysUntil(v.date),past=days<0;
@@ -1086,7 +1456,7 @@ function App(){
                 const urgent=unassigned>0&&!past&&days<=14;
                 const pct=total>0?Math.min(100,(allocated/total)*100):0;
                 return(
-                  <div key={v.id} style={{...FROST,background:'rgba(28,20,9,0.68)',border:`1px solid ${urgent?'rgba(239,68,68,0.5)':ORANGE+'55'}`,borderLeft:`3px solid ${urgent?'#ef4444':ORANGE}`,borderRadius:12,overflow:'hidden',opacity:past?0.62:1,boxShadow:`0 0 20px ${ORANGE}33,0 4px 24px rgba(0,0,0,0.3)`}}>
+                  <div key={v.id} style={{...FROST,background:'rgba(28,16,5,0.68)',border:`1px solid ${urgent?'rgba(239,68,68,0.5)':ORANGE+'55'}`,borderLeft:`3px solid ${urgent?'#ef4444':ORANGE}`,borderRadius:12,overflow:'hidden',opacity:past?0.65:1,boxShadow:`0 0 20px ${ORANGE}33,0 4px 24px rgba(0,0,0,0.3)`}}>
                     <div onClick={()=>setExpanded(expanded===v.id?null:v.id)} style={{display:'flex',alignItems:'center',padding:'14px 18px',cursor:'pointer',gap:14}}>
                       <span style={{fontSize:22,flexShrink:0}}>📺</span>
                       <div style={{flex:1}}>
@@ -1170,8 +1540,22 @@ function App(){
           </div>
         )}
 
+        {/* ── RECIPIENTS TAB ── */}
+        {tab==='recipients'&&(
+          <RecipientTab
+            recipients={recipients}
+            onAdd={addRecipient}
+            onDelete={deleteRecipient}
+            onEdit={editRecipient}/>
+        )}
+
+        {/* ── SCORECARD TAB ── */}
+        {tab==='scorecard'&&(
+          <Scorecard data={data} yr={activeYear}/>
+        )}
+
       </div>
-      {modal&&<AllocModal target={modal} onSave={saveAlloc} onClose={()=>setModal(null)}/>}
+      {modal&&<AllocModal target={modal} onSave={saveAlloc} onClose={()=>setModal(null)} recipients={recipients}/>}
     </div>
   );
 }
