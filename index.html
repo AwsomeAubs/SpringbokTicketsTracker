@@ -283,10 +283,11 @@ function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDel
   const isRGR=game.type?.toLowerCase().includes("greatest rivalry");
   const totalTix=CATS.reduce((s,c)=>s+(parseInt(game.categories[c.id].total)||0),0);
   const totalAlloc=CATS.reduce((s,c)=>s+getAlloc(game.categories[c.id]),0);
-  const hasUnassigned=CATS.some(c=>(parseInt(game.categories[c.id].total)||0)>getAlloc(game.categories[c.id]));
+  const displayAlloc=game.fullyAssigned?totalTix:totalAlloc;
+  const hasUnassigned=!game.fullyAssigned&&CATS.some(c=>(parseInt(game.categories[c.id].total)||0)>getAlloc(game.categories[c.id]));
   const urgent=hasUnassigned&&!past&&days<=14;
-  const isComplete=past&&totalTix>0&&totalAlloc===totalTix;
-  const pct=totalTix>0?Math.min(100,(totalAlloc/totalTix)*100):0;
+  const isComplete=(past||game.fullyAssigned)&&totalTix>0&&(totalAlloc===totalTix||game.fullyAssigned);
+  const pct=totalTix>0?Math.min(100,(displayAlloc/totalTix)*100):0;
   const dayColor=days<=7?'#ef4444':days<=14?'#f59e0b':GOLD;
   const ts=getTypeStyle(game.type);
   const borderColor=isComplete?'#22c55e':urgent?'#ef4444':isRGR?ORANGE:past?'rgba(33,38,45,0.6)':BORDER;
@@ -328,7 +329,7 @@ function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDel
           </div>
           <div style={{display:'flex',alignItems:'center',gap:6,marginBottom:8}}>
             <span style={{fontSize:12,fontWeight:700,color:isComplete?'#22c55e':totalTix>0&&hasUnassigned?'#f59e0b':totalTix>0?'#22c55e':DIM,background:isComplete?'rgba(34,197,94,0.1)':totalTix>0&&hasUnassigned?'rgba(245,158,11,0.1)':totalTix>0?'rgba(34,197,94,0.1)':'rgba(255,255,255,0.05)',border:`1px solid ${isComplete?'rgba(34,197,94,0.25)':totalTix>0&&hasUnassigned?'rgba(245,158,11,0.25)':totalTix>0?'rgba(34,197,94,0.25)':'rgba(255,255,255,0.08)'}`,borderRadius:16,padding:'3px 10px',letterSpacing:0.3}}>
-              {totalAlloc}/{totalTix} assigned{totalTix>0&&hasUnassigned?` · ${totalTix-totalAlloc} left`:isComplete?' ✓':''}
+              {displayAlloc}/{totalTix} assigned{totalTix>0&&hasUnassigned?` · ${totalTix-displayAlloc} left`:isComplete?' ✓':''}
             </span>
           </div>
           <div style={{display:'flex',flexWrap:'wrap',gap:5}}>
@@ -365,8 +366,11 @@ function GameCard({game,expanded,onToggle,onSetTotal,onAdd,onToggleConfirm,onDel
                 <div style={{fontSize:16,lineHeight:1}}>✓</div>
                 <div style={{fontSize:9,color:'#22c55e',fontWeight:800,letterSpacing:1,marginTop:1}}>DONE</div>
               </div>
-             :<div style={{background:'rgba(255,255,255,0.04)',border:'1px solid rgba(255,255,255,0.08)',borderRadius:10,padding:'8px 10px',minWidth:60,textAlign:'center'}}>
-                <div style={{fontSize:11,color:DIM,fontWeight:600}}>PAST</div>
+             :<div style={{display:'flex',flexDirection:'column',gap:4,alignItems:'center'}}>
+                <div style={{background:'rgba(255,255,255,0.04)',border:'1px solid rgba(255,255,255,0.08)',borderRadius:10,padding:'8px 10px',minWidth:60,textAlign:'center'}}>
+                  <div style={{fontSize:11,color:DIM,fontWeight:600}}>PAST</div>
+                </div>
+                {totalTix>0&&<button onClick={e=>{e.stopPropagation();onUpdateField(game.id,'fullyAssigned',true);}} style={{background:'rgba(34,197,94,0.12)',border:'1px solid rgba(34,197,94,0.3)',color:'#22c55e',fontSize:9,fontWeight:800,padding:'3px 6px',borderRadius:6,cursor:'pointer',letterSpacing:0.5,whiteSpace:'nowrap'}}>✓ ALL DONE</button>}
               </div>
           }
           <button onClick={e=>{e.stopPropagation();if(window.confirm('Delete this game?'))onDelete();}} style={{background:'transparent',color:'rgba(107,114,128,0.6)',fontWeight:600,fontSize:10,padding:'2px 8px',borderRadius:5,border:'1px solid rgba(255,255,255,0.06)',cursor:'pointer',width:'100%'}}>Remove</button>
@@ -478,9 +482,11 @@ function EventCard({event,expanded,onToggle,onUpdateTotal,onAdd,onToggleConfirm,
   const [editingType,setEditingType]=useState(false);
   const [typeVal,setTypeVal]=useState(event.type||'');
   const days=daysUntil(event.date),past=days<0;
-  const total=parseInt(event.total)||0,allocated=getAlloc(event),unassigned=total-allocated;
+  const total=parseInt(event.total)||0,allocated=getAlloc(event);
+  const displayAlloc=event.fullyAssigned?total:allocated;
+  const unassigned=event.fullyAssigned?0:total-allocated;
   const urgent=unassigned>0&&!past&&days<=14;
-  const pct=total>0?Math.min(100,(allocated/total)*100):0;
+  const pct=total>0?Math.min(100,(displayAlloc/total)*100):0;
   const emoji=event.type?.toLowerCase().includes('golf')?'⛳':event.type?.toLowerCase().includes('rugby')?'🌍':'⭐';
   const ts=getTypeStyle(event.type);
   return(
@@ -511,7 +517,7 @@ function EventCard({event,expanded,onToggle,onUpdateTotal,onAdd,onToggleConfirm,
             <span style={{color:'rgba(255,255,255,0.15)'}}>·</span>
             <EditField value={event.location||'TBC'} onSave={v=>onUpdateField(event.id,'location',v)} style={{color:DIM,fontSize:13}} inputStyle={{fontSize:13,width:180}}/>
             <span style={{color:'rgba(255,255,255,0.15)'}}>·</span>
-            <span style={{fontSize:12,fontWeight:600,color:allocated>0&&unassigned===0?'#22c55e':allocated>0?'#f59e0b':DIM}}>{allocated}/{total} assigned</span>
+            <span style={{fontSize:12,fontWeight:600,color:displayAlloc>0&&unassigned===0?'#22c55e':displayAlloc>0?'#f59e0b':DIM}}>{displayAlloc}/{total} assigned</span>
           </div>
         </div>
         <div style={{textAlign:'center',minWidth:72,flexShrink:0,display:'flex',flexDirection:'column',alignItems:'center',gap:6}}>
@@ -520,8 +526,11 @@ function EventCard({event,expanded,onToggle,onUpdateTotal,onAdd,onToggleConfirm,
                <div style={{fontFamily:"'Barlow Condensed'",fontSize:28,fontWeight:900,color:days<=7?'#ef4444':days<=14?'#f59e0b':GOLD,lineHeight:1}}>{days}</div>
                <div style={{fontSize:9,color:days<=7?'#ef4444':days<=14?'#f59e0b':GOLD,fontWeight:800,letterSpacing:1,textTransform:'uppercase'}}>DAYS</div>
              </div>
-            :<div style={{background:'rgba(255,255,255,0.04)',border:'1px solid rgba(255,255,255,0.08)',borderRadius:10,padding:'7px 10px',minWidth:58,textAlign:'center'}}>
-               <div style={{fontSize:11,color:DIM,fontWeight:600}}>PAST</div>
+            :<div style={{display:'flex',flexDirection:'column',gap:4,alignItems:'center'}}>
+               <div style={{background:'rgba(255,255,255,0.04)',border:'1px solid rgba(255,255,255,0.08)',borderRadius:10,padding:'7px 10px',minWidth:58,textAlign:'center'}}>
+                 <div style={{fontSize:11,color:DIM,fontWeight:600}}>{event.fullyAssigned?'DONE':'PAST'}</div>
+               </div>
+               {total>0&&!event.fullyAssigned&&<button onClick={e=>{e.stopPropagation();onUpdateField(event.id,'fullyAssigned',true);}} style={{background:'rgba(34,197,94,0.12)',border:'1px solid rgba(34,197,94,0.3)',color:'#22c55e',fontSize:9,fontWeight:800,padding:'3px 6px',borderRadius:6,cursor:'pointer',letterSpacing:0.5,whiteSpace:'nowrap'}}>✓ ALL DONE</button>}
              </div>}
           <button onClick={e=>{e.stopPropagation();if(window.confirm('Delete?'))onDelete();}} style={{background:'transparent',color:'rgba(107,114,128,0.6)',fontWeight:600,fontSize:10,padding:'2px 8px',borderRadius:5,border:'1px solid rgba(255,255,255,0.06)',cursor:'pointer',width:'100%'}}>Remove</button>
           <div style={{color:'rgba(107,114,128,0.5)',fontSize:13}}>{expanded?'▲':'▼'}</div>
@@ -604,7 +613,7 @@ function LandingPage({allYearsRef,onEnterYear,saveStatus,ghToken,onSetupToken,lo
     const events=yd.events||[];
     const viewing=yd.viewing||[];
     const totalTix=games.reduce((s,g)=>s+CATS.reduce((ss,c)=>ss+(parseInt(g.categories?.[c.id]?.total)||0),0),0);
-    const totalAlloc=games.reduce((s,g)=>s+CATS.reduce((ss,c)=>ss+getAlloc(g.categories?.[c.id]||{}),0),0);
+    const totalAlloc=games.reduce((s,g)=>s+CATS.reduce((ss,c)=>{const ct=parseInt(g.categories?.[c.id]?.total)||0;return ss+(g.fullyAssigned?ct:getAlloc(g.categories?.[c.id]||{}));},0),0);
     const upcoming=games.filter(g=>daysUntil(g.date)>=0);
     const urgent7=games.filter(g=>{const d=daysUntil(g.date);return d>=0&&d<=7&&CATS.some(c=>(parseInt(g.categories?.[c.id]?.total)||0)>getAlloc(g.categories?.[c.id]||{}));});
     const nextGame=[...upcoming].sort((a,b)=>new Date(a.date)-new Date(b.date))[0];
@@ -848,7 +857,7 @@ function Scorecard({data,yr}){
   const events=data.events||[];
   const viewing=data.viewing||[];
   const totalTix=games.reduce((s,g)=>s+CATS.reduce((ss,c)=>ss+(parseInt(g.categories?.[c.id]?.total)||0),0),0);
-  const totalAlloc=games.reduce((s,g)=>s+CATS.reduce((ss,c)=>ss+getAlloc(g.categories?.[c.id]||{}),0),0);
+  const totalAlloc=games.reduce((s,g)=>s+CATS.reduce((ss,c)=>{const ct=parseInt(g.categories?.[c.id]?.total)||0;return ss+(g.fullyAssigned?ct:getAlloc(g.categories?.[c.id]||{}));},0),0);
   const totalConfirmed=games.reduce((s,g)=>s+CATS.reduce((ss,c)=>ss+(g.categories?.[c.id]?.allocations||[]).filter(a=>a.confirmed).reduce((sss,a)=>sss+(parseInt(a.qty)||0),0),0),0);
   const catBreakdown=CATS.map(cat=>{
     const tot=games.reduce((s,g)=>s+(parseInt(g.categories?.[cat.id]?.total)||0),0);
@@ -1159,7 +1168,7 @@ function App(){
   const sortedViewing=[...(data.viewing||[])].sort((a,b)=>new Date(a.date)-new Date(b.date));
   const rgrGames=sortedGames.filter(g=>g.type?.toLowerCase().includes('rgr'));
   const totalTix=sortedGames.reduce((s,g)=>s+CATS.reduce((ss,c)=>ss+(parseInt(g.categories[c.id].total)||0),0),0);
-  const totalAlloc=sortedGames.reduce((s,g)=>s+CATS.reduce((ss,c)=>ss+getAlloc(g.categories[c.id]),0),0);
+  const totalAlloc=sortedGames.reduce((s,g)=>s+CATS.reduce((ss,c)=>{const ct=parseInt(g.categories[c.id].total)||0;return ss+(g.fullyAssigned?ct:getAlloc(g.categories[c.id]));},0),0);
   const urgentCount=sortedGames.filter(g=>{const d=daysUntil(g.date);return d>=0&&d<=14&&CATS.some(c=>(parseInt(g.categories[c.id].total)||0)>getAlloc(g.categories[c.id]));}).length;
   const upcoming=sortedGames.filter(g=>daysUntil(g.date)>=0).length;
   const upcomingGames=sortedGames.filter(g=>daysUntil(g.date)>=0);
@@ -1454,9 +1463,11 @@ function App(){
               {sortedViewing.map(v=>{
                 const days=daysUntil(v.date),past=days<0;
                 const allocated=(v.allocations||[]).reduce((s,a)=>s+(parseInt(a.qty)||0),0);
-                const total=parseInt(v.tickets)||0,unassigned=total-allocated;
+                const total=parseInt(v.tickets)||0;
+                const displayAlloc=v.fullyAssigned?total:allocated;
+                const unassigned=v.fullyAssigned?0:total-allocated;
                 const urgent=unassigned>0&&!past&&days<=14;
-                const pct=total>0?Math.min(100,(allocated/total)*100):0;
+                const pct=total>0?Math.min(100,(displayAlloc/total)*100):0;
                 return(
                   <div key={v.id} style={{...FROST,background:'rgba(28,16,5,0.68)',border:`1px solid ${urgent?'rgba(239,68,68,0.5)':ORANGE+'55'}`,borderLeft:`3px solid ${urgent?'#ef4444':ORANGE}`,borderRadius:12,overflow:'hidden',opacity:past?0.65:1,boxShadow:`0 0 20px ${ORANGE}33,0 4px 24px rgba(0,0,0,0.3)`}}>
                     <div onClick={()=>setExpanded(expanded===v.id?null:v.id)} style={{display:'flex',alignItems:'center',padding:'14px 18px',cursor:'pointer',gap:14}}>
@@ -1475,7 +1486,7 @@ function App(){
                           <span style={{color:'rgba(255,255,255,0.15)'}}>·</span>
                           <EditField value={v.location} onSave={val=>upViewing(v.id,x=>({...x,location:val}))} style={{color:DIM,fontSize:13}} inputStyle={{fontSize:13,width:180}}/>
                           <span style={{color:'rgba(255,255,255,0.15)'}}>·</span>
-                          <span style={{fontSize:12,fontWeight:600,color:allocated>0&&unassigned===0?'#22c55e':allocated>0?'#f59e0b':DIM}}>{allocated}/{total} assigned</span>
+                          <span style={{fontSize:12,fontWeight:600,color:displayAlloc>0&&unassigned===0?'#22c55e':displayAlloc>0?'#f59e0b':DIM}}>{displayAlloc}/{total} assigned</span>
                         </div>
                       </div>
                       <div style={{textAlign:'center',minWidth:72,flexShrink:0,display:'flex',flexDirection:'column',alignItems:'center',gap:6}}>
@@ -1484,8 +1495,11 @@ function App(){
                              <div style={{fontFamily:"'Barlow Condensed'",fontSize:28,fontWeight:900,color:days<=7?'#ef4444':days<=14?'#f59e0b':ORANGE,lineHeight:1}}>{days}</div>
                              <div style={{fontSize:9,color:ORANGE,fontWeight:800,letterSpacing:1,textTransform:'uppercase'}}>DAYS</div>
                            </div>
-                          :<div style={{background:'rgba(255,255,255,0.04)',border:'1px solid rgba(255,255,255,0.08)',borderRadius:10,padding:'7px 10px',minWidth:58,textAlign:'center'}}>
-                             <div style={{fontSize:11,color:DIM,fontWeight:600}}>PAST</div>
+                          :<div style={{display:'flex',flexDirection:'column',gap:4,alignItems:'center'}}>
+                             <div style={{background:'rgba(255,255,255,0.04)',border:'1px solid rgba(255,255,255,0.08)',borderRadius:10,padding:'7px 10px',minWidth:58,textAlign:'center'}}>
+                               <div style={{fontSize:11,color:v.fullyAssigned?'#22c55e':DIM,fontWeight:600}}>{v.fullyAssigned?'DONE':'PAST'}</div>
+                             </div>
+                             {total>0&&!v.fullyAssigned&&<button onClick={e=>{e.stopPropagation();upViewing(v.id,x=>({...x,fullyAssigned:true}));}} style={{background:'rgba(34,197,94,0.12)',border:'1px solid rgba(34,197,94,0.3)',color:'#22c55e',fontSize:9,fontWeight:800,padding:'3px 6px',borderRadius:6,cursor:'pointer',letterSpacing:0.5,whiteSpace:'nowrap'}}>✓ ALL DONE</button>}
                            </div>}
                         <button onClick={e=>{e.stopPropagation();if(window.confirm('Delete this BokTown?'))setData(d=>({...d,viewing:(d.viewing||[]).filter(x=>x.id!==v.id)}));}} style={{background:'transparent',color:'rgba(107,114,128,0.6)',fontWeight:600,fontSize:10,padding:'2px 8px',borderRadius:5,border:'1px solid rgba(255,255,255,0.06)',cursor:'pointer',width:'100%'}}>Remove</button>
                         <div style={{color:'rgba(107,114,128,0.5)',fontSize:13}}>{expanded===v.id?'▲':'▼'}</div>
